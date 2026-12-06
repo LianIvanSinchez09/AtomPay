@@ -13,6 +13,11 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import ManageinvoicesPanel from "../../../components/billing/ManageInvoicesPanel.tsx";
+import AdminPageLayout from "./AdminServices/AdminPageLayout";
+import { useAdminServicesData } from "./AdminServices/useAdminServicesData";
+
+
 import { getDolar } from "../../../services/api";
 
 import type {
@@ -61,11 +66,17 @@ function StatusBadge({ status }: { status: InvoiceStatus }) {
 }
 
 export default function Billing() {
+  const {
+    invoices,
+    displayedCategories,
+    withoutAmount,
+    loading,
+    error,
+    loadAll,
+  } = useAdminServicesData();
+
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
-  const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [categoryRows, setCategoryRows] = useState<CategoryRecord[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   const [showUsd, setShowUsd] = useState(false);
   const [usdRate, setUsdRate] = useState<number | null>(null);
@@ -107,32 +118,10 @@ export default function Billing() {
     categories.map((category, index) => [category.name, index]),
   );
 
-  const displayedCategories: ServiceCategory[] = Array.from(
-    new Set([
-      ...(categoryRows.length > 0
-        ? categoryRows.map((category) => category.name)
-        : categories.map((category) => category.name)),
-      ...invoices.map((invoice) => invoice.category),
-    ]),
-  )
-    .sort(
-      (a, b) =>
-        (categoryOrder.get(a) ?? 99) - (categoryOrder.get(b) ?? 99) ||
-        a.localeCompare(b),
-    )
-    .map((name) => {
-      const known = categories.find((category) => category.name === name);
-      const stored = categoryRows.find((category) => category.name === name);
+  console.log(displayedCategories);
+  
 
-      return {
-        name,
-        description:
-          stored?.description ??
-          known?.description ??
-          tr("Categoría personalizada"),
-        icon: known?.icon ?? Folder,
-      };
-    });
+
 
   const toggleCurrency = async () => {
     const next = !showUsd;
@@ -178,11 +167,21 @@ export default function Billing() {
         className="mx-auto max-w-7xl"
       >
         <header className="mb-8">
-          <p className="mb-2 text-sm font-semibold uppercase tracking-wider opacity-60">{" "}{tr("Gestión de servicios")}{" "}</p>
+          <p className="mb-2 text-sm font-semibold uppercase tracking-wider opacity-60">
+            {" "}
+            {tr("Gestión de servicios")}{" "}
+          </p>
 
-          <h1 className="text-3xl font-bold md:text-4xl">{tr("Facturación")}</h1>
+          <h1 className="text-3xl font-bold md:text-4xl">
+            {tr("Facturación")}
+          </h1>
 
-          <p className="mt-3 max-w-2xl text-sm opacity-70 md:text-base">{" "}{tr("Consultá tus servicios, facturas, vencimientos y consumos en un solo lugar.")}{" "}</p>
+          <p className="mt-3 max-w-2xl text-sm opacity-70 md:text-base">
+            {" "}
+            {tr(
+              "Consultá tus servicios, facturas, vencimientos y consumos en un solo lugar.",
+            )}{" "}
+          </p>
         </header>
 
         {error && (
@@ -200,7 +199,9 @@ export default function Billing() {
               </div>
 
               <div>
-                <p className="text-sm opacity-70">{tr("Facturas registradas")}</p>
+                <p className="text-sm opacity-70">
+                  {tr("Facturas registradas")}
+                </p>
                 <p className="text-2xl font-bold">
                   {loading ? (
                     <Loader2 size={22} className="animate-spin" />
@@ -219,7 +220,10 @@ export default function Billing() {
               </div>
 
               <div>
-                <p className="text-sm opacity-70">{" "}{tr("Importe pendiente o vencido")}{" "}</p>
+                <p className="text-sm opacity-70">
+                  {" "}
+                  {tr("Importe pendiente o vencido")}{" "}
+                </p>
                 <p className="text-2xl font-bold">{pendingDisplay}</p>
               </div>
 
@@ -237,89 +241,36 @@ export default function Billing() {
             </div>
 
             {rateError && (
-              <p className="mt-3 text-xs text-red-600 dark:text-red-300">{" "}{tr("No se pudo obtener la cotización del dólar.")}{" "}</p>
+              <p className="mt-3 text-xs text-red-600 dark:text-red-300">
+                {" "}
+                {tr("No se pudo obtener la cotización del dólar.")}{" "}
+              </p>
             )}
             {showUsd && usdRate && (
-              <p className="mt-3 text-xs opacity-60">{" "}{tr("Cotización usada:")}{" "}{moneyFormat(usdRate, "ARS")}{" "}{tr("por USD")}{" "}</p>
+              <p className="mt-3 text-xs opacity-60">
+                {" "}
+                {tr("Cotización usada:")} {moneyFormat(usdRate, "ARS")}{" "}
+                {tr("por USD")}{" "}
+              </p>
             )}
           </div>
         </div>
 
-        <section>
-          <div className="mb-5">
-            <h2 className="text-xl font-bold md:text-2xl">{" "}{tr("Categorías de servicios")}{" "}</h2>
-            <p className="mt-1 text-sm opacity-70">{" "}{tr("Seleccioná una categoría para consultar sus facturas.")}{" "}</p>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {displayedCategories.map((category, index) => {
-              const Icon: LucideIcon = category.icon;
-              const categoryInvoices = invoices.filter(
-                (invoice) => invoice.category === category.name,
-              );
-              const isSelected = selectedCategory === category.name;
-
-              const categoryTotal = categoryInvoices.reduce(
-                (total, invoice) => total + invoice.amount,
-                0,
-              );
-
-              return (
-                <motion.button
-                  key={category.name}
-                  type="button"
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.04 }}
-                  onClick={() => toggleCategory(category.name)}
-                  aria-expanded={isSelected}
-                  className={`rounded-2xl border p-5 text-left shadow-sm transition-colors ${
-                    isSelected
-                      ? "border-[#4D869C] bg-[#CDE8E5] dark:border-[#A7D129] dark:bg-[#3E432E]"
-                      : "border-[#CDE8E5] bg-white hover:bg-[#F7FCFF] dark:border-[#616F39] dark:bg-[#3E432E] dark:hover:bg-[#484D35]"
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <div className="rounded-xl bg-[#EEF7FF] p-3 dark:bg-[#616F39]">
-                        <Icon size={23} />
-                      </div>
-
-                      <div>
-                        <h3 className="font-bold">{tr(category.name)}</h3>
-                        <p className="mt-1 text-xs opacity-65">
-                          {categoryInvoices.length}{" "}
-                          {categoryInvoices.length === 1
-                            ? tr("factura")
-                            : tr("facturas")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <ChevronDown
-                      size={20}
-                      className={`shrink-0 transition-transform ${
-                        isSelected ? "rotate-180" : ""
-                      }`}
-                    />
-                  </div>
-
-                  <p className="mt-4 text-sm opacity-70">
-                    {category.description}
-                  </p>
-
-                  <div className="mt-4 border-t border-[#CDE8E5] pt-3 dark:border-[#616F39]">
-                    <p className="text-xs opacity-65">{tr("Total registrado")}</p>
-                    <p className="mt-1 font-bold">
-                      {moneyFormat(categoryTotal, "ARS")}
-                    </p>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </div>
-        </section>
-
+        <AdminPageLayout
+          title={tr("Administrar comprobantes")}
+          description={tr(
+            "Mové cada comprobante de categoría, abrí el mail original o eliminalo del listado.",
+          )}
+          badge={`${withoutAmount} sin importe`}
+          loading={loading}
+          error={error}
+        >
+          <ManageinvoicesPanel
+            invoices={invoices}
+            categories={displayedCategories}
+            onChanged={loadAll}
+          />
+        </AdminPageLayout>
         <AnimatePresence mode="wait">
           {selectedCategory && (
             <motion.section
@@ -331,9 +282,16 @@ export default function Billing() {
               className="mt-8 overflow-hidden rounded-2xl border border-[#CDE8E5] bg-white shadow-sm dark:border-[#616F39] dark:bg-[#3E432E]"
             >
               <div className="border-b border-[#CDE8E5] p-5 dark:border-[#616F39] md:p-6">
-                <h2 className="text-xl font-bold">{" "}{tr("Facturas de")}{" "}{selectedCategory}
+                <h2 className="text-xl font-bold">
+                  {" "}
+                  {tr("Facturas de")} {selectedCategory}
                 </h2>
-                <p className="mt-1 text-sm opacity-70">{" "}{tr("Detalle de los comprobantes asociados a esta categoría.")}{" "}</p>
+                <p className="mt-1 text-sm opacity-70">
+                  {" "}
+                  {tr(
+                    "Detalle de los comprobantes asociados a esta categoría.",
+                  )}{" "}
+                </p>
               </div>
 
               <div className="divide-y divide-[#CDE8E5] dark:divide-[#616F39]">
@@ -347,7 +305,9 @@ export default function Billing() {
                           <p className="mt-1 text-sm opacity-70">
                             {invoice.provider}
                           </p>
-                          <p className="mt-2 text-xs opacity-60">{" "}{tr("Período:")}{" "}{invoice.period}
+                          <p className="mt-2 text-xs opacity-60">
+                            {" "}
+                            {tr("Período:")} {invoice.period}
                           </p>
                         </div>
 
@@ -362,7 +322,8 @@ export default function Billing() {
                               title={tr("Abrir el mail original en Gmail")}
                               className="inline-flex items-center gap-1.5 rounded-full border border-[#4D869C] px-3 py-1 text-xs font-semibold transition-colors hover:bg-[#EEF7FF] dark:border-[#A7D129] dark:hover:bg-black/30"
                             >
-                              <Mail size={14} />{" "}{tr("Abrir correo")}{" "}</a>
+                              <Mail size={14} /> {tr("Abrir correo")}{" "}
+                            </a>
                           )}
                         </div>
                       </div>
@@ -405,7 +366,9 @@ export default function Billing() {
 
                         {invoice.invoiceNumber && (
                           <div>
-                            <p className="opacity-60">{tr("N° de comprobante")}</p>
+                            <p className="opacity-60">
+                              {tr("N° de comprobante")}
+                            </p>
                             <p className="mt-1 break-all font-medium">
                               {invoice.invoiceNumber}
                             </p>
@@ -414,7 +377,9 @@ export default function Billing() {
 
                         {invoice.source && (
                           <div>
-                            <p className="opacity-60">{tr("Origen del dato")}</p>
+                            <p className="opacity-60">
+                              {tr("Origen del dato")}
+                            </p>
                             <p className="mt-1 font-medium">
                               {getSourceLabel(invoice.source)}
                             </p>
@@ -429,8 +394,16 @@ export default function Billing() {
                 ).length === 0 && (
                   <div className="p-8 text-center">
                     <FileText size={32} className="mx-auto mb-3 opacity-50" />
-                    <p className="font-semibold">{" "}{tr("Todavía no hay facturas en esta categoría.")}{" "}</p>
-                    <p className="mt-1 text-sm opacity-65">{" "}{tr("Cuando se detecten comprobantes, aparecerán aquí.")}{" "}</p>
+                    <p className="font-semibold">
+                      {" "}
+                      {tr("Todavía no hay facturas en esta categoría.")}{" "}
+                    </p>
+                    <p className="mt-1 text-sm opacity-65">
+                      {" "}
+                      {tr(
+                        "Cuando se detecten comprobantes, aparecerán aquí.",
+                      )}{" "}
+                    </p>
                   </div>
                 )}
               </div>
@@ -441,9 +414,19 @@ export default function Billing() {
         <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#CDE8E5] bg-white p-5 dark:border-[#616F39] dark:bg-[#3E432E]">
           <AlertCircle size={21} className="mt-0.5 shrink-0" />
           <div>
-            <p className="font-semibold">{tr("Datos detectados automáticamente")}</p>
-            <p className="mt-1 text-sm opacity-70">{" "}{tr("Los comprobantes y pagos se extraen de los mails de tu casilla conectada. Si el comprobante viene adjunto como PDF o como foto, se lee el archivo para obtener el importe. Cuando no hay ningún importe disponible (por ejemplo, Temu envía el recibo por la app), queda como \"Sin importe\". En esos casos usá")}{" "}
-              <strong>{tr("Abrir correo")}</strong>{" "}{tr("para ver el mail original y seguir desde ahí el link del proveedor.")}{" "}</p>
+            <p className="font-semibold">
+              {tr("Datos detectados automáticamente")}
+            </p>
+            <p className="mt-1 text-sm opacity-70">
+              {" "}
+              {tr(
+                'Los comprobantes y pagos se extraen de los mails de tu casilla conectada. Si el comprobante viene adjunto como PDF o como foto, se lee el archivo para obtener el importe. Cuando no hay ningún importe disponible (por ejemplo, Temu envía el recibo por la app), queda como "Sin importe". En esos casos usá',
+              )}{" "}
+              <strong>{tr("Abrir correo")}</strong>{" "}
+              {tr(
+                "para ver el mail original y seguir desde ahí el link del proveedor.",
+              )}{" "}
+            </p>
           </div>
         </div>
       </motion.div>

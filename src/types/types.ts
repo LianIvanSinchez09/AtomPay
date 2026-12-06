@@ -7,6 +7,17 @@ export interface InputBoxProps {
   disabled?: boolean;
 }
 
+export interface DialogueContainerProps {
+  messages: Message[];
+}
+
+export interface ChatHistoryItem {
+  id: string;
+  role: "USER" | "ASSISTANT";
+  content: string;
+  createdAt: string;
+}
+
 export interface Message {
   id: number;
   input: string;

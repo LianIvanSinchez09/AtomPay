@@ -53,6 +53,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       setUser(null);
       localStorage.removeItem("user");
       localStorage.removeItem("token");
+      sessionStorage.removeItem(`atomcito_messages_${currentUserId}`);
     }
   }, [user?.id]);
 

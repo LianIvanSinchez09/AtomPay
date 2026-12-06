@@ -47,11 +47,6 @@ export default function ToolBar({ collapsed }: ToolBarProps) {
       path: `${ADMIN_BASE}/agregar`,
     },
     {
-      label: t("nav.manageInvoices"),
-      icon: Settings2,
-      path: `${ADMIN_BASE}/comprobantes`,
-    },
-    {
       label: t("nav.uploadInvoice"),
       icon: Upload,
       path: `${ADMIN_BASE}/cargar`,

@@ -1,18 +1,8 @@
-
-import React from "react";
+import React, { memo } from "react";
 import Dialogue from "./Dialogue";
+import type { DialogueContainerProps } from "../../types/types";
 
-interface Message {
-  id: number;
-  input: string;
-  user: "user" | "assistant";
-}
-
-interface DialogueContainerProps {
-  messages: Message[];
-}
-
-const DialogueContainer = ({ messages }: DialogueContainerProps) => {
+const DialogueContainer = memo(({ messages }: DialogueContainerProps) => {
   return (
     <div className="flex flex-col gap-4 w-full">
       {messages.map((message) => (
@@ -24,6 +14,6 @@ const DialogueContainer = ({ messages }: DialogueContainerProps) => {
       ))}
     </div>
   );
-};
+});
 
 export default DialogueContainer;

@@ -1,5 +1,6 @@
-
 import { api } from "./api";
+import type { ChatHistoryItem } from "../types/types";
+
 
 export const chat = async (userId: string, input: string) => {
   const { data } = await api.post("/chat/ai", {
@@ -9,10 +10,12 @@ export const chat = async (userId: string, input: string) => {
   return data;
 };
 
-export const getMessages = async (userId: string) => {
-  const { data } = await api.get("/chat/ai", {
-    message: input,
-  });
+export const getMessages = async (): Promise<ChatHistoryItem[]> => {
+  const { data } = await api.get("/chat/ai");
 
-  return data;
-}; 
+  return Array.isArray(data) ? data : (data?.messages ?? []);
+};
+
+export const trainChatBot = async (userId: string) => {
+  const { data } = await api.patch("/chat/ai")
+};

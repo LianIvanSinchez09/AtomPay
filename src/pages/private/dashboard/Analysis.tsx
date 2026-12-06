@@ -21,7 +21,6 @@ import TopServices from "../../../components/analysis/TopServices";
 import ConsumptionBreakdown from "../../../components/analysis/ConsumptionBreakdown";
 import ServiceTrendsExplorer from "../../../components/analysis/ServiceTrendsExplorer";
 import FinancialInsights from "../../../components/analysis/FinancialInsights";
-import RecentInvoices from "../../../components/analysis/RecentInvoices";
 import PeriodComparison from "../../../components/analysis/PeriodComparison";
 import { anomalyTypeLabel } from "../../../components/analysis/analysisMeta";
 
@@ -294,11 +293,6 @@ export default function Analysis() {
             {/* INSIGHTS */}
             <section className="mt-6">
               <FinancialInsights insights={data.insights} />
-            </section>
-
-            {/* FACTURAS RECIENTES */}
-            <section className="mt-6">
-              <RecentInvoices initialInvoices={data.recentInvoices} />
             </section>
 
             <p className="mt-6 text-center text-xs text-slate-400 dark:text-gray-500">{" "}{tr("Evolución de los últimos 6 meses · Análisis en")}{" "}{data.currency}.
