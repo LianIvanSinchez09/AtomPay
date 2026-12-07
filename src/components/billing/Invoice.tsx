@@ -11,7 +11,7 @@ const Invoice = ({
   busyId,
   confirmDeleteId,
   onMove,
-  onDelete,
+  MarkAsPaid,
   onAskDelete,
   onCancelDelete,
 }: InvoiceProps) => {
@@ -48,7 +48,7 @@ const Invoice = ({
             <ProviderImg provider={invoice.provider}/>
           </span>
           <span className="truncate text-sm opacity-80">
-            {invoice.provider || tr("Sin proveedor")}
+            {`${invoice.provider} - ${invoice.status}` || tr("Sin proveedor")}
           </span>
         </div>
       </td>
@@ -88,7 +88,7 @@ const Invoice = ({
             <>
               <button
                 type="button"
-                onClick={() => onDelete(invoice)}
+                onClick={() => MarkAsPaid(invoice)}
                 disabled={isBusy}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-red-700 disabled:cursor-wait disabled:opacity-60"
               >
@@ -107,7 +107,7 @@ const Invoice = ({
           ) : (
             <button
               type="button"
-              onClick={() => onAskDelete(invoice.id)}
+              onClick={() => MarkAsPaid(invoice)}
               disabled={isBusy}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#CDE8E5] px-3 py-2 text-xs font-semibold transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700 disabled:opacity-60 dark:border-[#616F39] dark:hover:border-red-900/40 dark:hover:bg-red-900/20 dark:hover:text-red-300"
             >

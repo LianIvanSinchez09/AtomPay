@@ -10,11 +10,15 @@ import type {
 
 /** Comprobantes y pagos detectados en la casilla conectada. */
 export async function getBillingOverview(): Promise<Invoice[]> {
-  const { data } = await api.get<{ invoices: Invoice[] }>(
-    "/billing/overview"
-  );
+  const { data } = await api.get<{ invoices: Invoice[] }>("/billing/overview");
 
   return data.invoices;
+}
+
+export async function updateInvoice(invoiceId, input): Promise<Invoice[]> {
+  const { data } = await api.patch<{ invoices: Invoice[] }>(`/billing/invoices/${invoiceId}`, input);
+
+  return data.invoices
 }
 
 /**
@@ -26,7 +30,7 @@ export async function getBillingOverview(): Promise<Invoice[]> {
  */
 export async function moveInvoice(
   id: string,
-  category: string
+  category: string,
 ): Promise<SenderRule | null> {
   const { data } = await api.patch<{
     senderRule: SenderRule | null;
@@ -46,7 +50,7 @@ export async function deleteInvoice(id: string): Promise<void> {
 
 export async function getCategories(): Promise<CategoryRecord[]> {
   const { data } = await api.get<{ categories: CategoryRecord[] }>(
-    "/billing/categories"
+    "/billing/categories",
   );
 
   return data.categories;
@@ -58,7 +62,7 @@ export async function getCategories(): Promise<CategoryRecord[]> {
 
 export async function getServices(): Promise<BillableService[]> {
   const { data } = await api.get<{ services: BillableService[] }>(
-    "/billing/services"
+    "/billing/services",
   );
 
   return data.services;
@@ -70,7 +74,7 @@ export async function getServices(): Promise<BillableService[]> {
 
 export async function getServiceSources(): Promise<ServiceSource[]> {
   const { data } = await api.get<{ sources: ServiceSource[] }>(
-    "/billing/sources"
+    "/billing/sources",
   );
 
   return data.sources;
@@ -84,7 +88,7 @@ export async function addServiceSource(input: {
 }): Promise<ServiceSource> {
   const { data } = await api.post<{ source: ServiceSource }>(
     "/billing/sources",
-    input
+    input,
   );
 
   return data.source;
@@ -130,7 +134,7 @@ function readFileAsBase64(file: File): Promise<string> {
  */
 export async function uploadManualInvoice(
   file: File,
-  target: { serviceId?: string; serviceName?: string; category?: string }
+  target: { serviceId?: string; serviceName?: string; category?: string },
 ): Promise<ManualInvoice> {
   const { data } = await api.post<{ data: ManualInvoice }>(
     "/billing/invoices/manual",
@@ -141,7 +145,7 @@ export async function uploadManualInvoice(
       ...target,
     },
     // El OCR y la IA local pueden tardar unos segundos.
-    { timeout: 180_000 }
+    { timeout: 180_000 },
   );
 
   return data.data;

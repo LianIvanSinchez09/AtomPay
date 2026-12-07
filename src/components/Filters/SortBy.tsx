@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Invoice } from "../../types/types";
 import type { SortByProps } from "../../types/types";
@@ -13,9 +13,13 @@ export default function SortBy({
 }: SortByProps) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const originalRef = useRef<Invoice[] | null>(null);
+
+  // Siempre parte de la lista original (antes de aplicar cualquier orden/filtro)
+  const getSource = () => originalRef.current ?? items;
 
   const dateDescFilter = () => {
-    const sorted = [...items].sort(
+    const sorted = [...getSource()].sort(
       (a, b) =>
         new Date(a.issueDate).getTime() - new Date(b.issueDate).getTime(),
     );
@@ -23,7 +27,7 @@ export default function SortBy({
   };
 
   const dateAscFilter = () => {
-    const sorted = [...items].sort(
+    const sorted = [...getSource()].sort(
       (a, b) =>
         new Date(b.issueDate).getTime() - new Date(a.issueDate).getTime(),
     );
@@ -31,17 +35,31 @@ export default function SortBy({
   };
 
   const importDescFilter = () => {
-    const sorted = [...items].sort((a, b) => a.amount - b.amount);
+    const sorted = [...getSource()].sort((a, b) => a.amount - b.amount);
     setInvoiceState(sorted);
   };
 
   const importAscFilter = () => {
-    const sorted = [...items].sort((a, b) => b.amount - a.amount);
+    const sorted = [...getSource()].sort((a, b) => b.amount - a.amount);
     setInvoiceState(sorted);
   };
 
+  const PaidFilter = () => {
+    setInvoiceState(getSource().filter((invoice) => invoice.status === "Pagado"));
+  };
+
+  const OverdueFilter = () => {
+    setInvoiceState(getSource().filter((invoice) => invoice.status === "Vencido"));
+  };
+
+  const PendingFilter = () => {
+    setInvoiceState(
+      getSource().filter((invoice) => invoice.status === "Pendiente"),
+    );
+  };
+
   const providerAscFilter = () => {
-    const sorted = [...items].sort((a, b) =>
+    const sorted = [...getSource()].sort((a, b) =>
       (a.provider ?? "").localeCompare(b.provider ?? "", "es", {
         sensitivity: "base",
       }),
@@ -50,7 +68,7 @@ export default function SortBy({
   };
 
   const providerDescFilter = () => {
-    const sorted = [...items].sort((a, b) =>
+    const sorted = [...getSource()].sort((a, b) =>
       (b.provider ?? "").localeCompare(a.provider ?? "", "es", {
         sensitivity: "base",
       }),
@@ -59,7 +77,7 @@ export default function SortBy({
   };
 
   const categoryAscFilter = () => {
-    const sorted = [...items].sort((a, b) =>
+    const sorted = [...getSource()].sort((a, b) =>
       (a.category ?? "").localeCompare(b.category ?? "", "es", {
         sensitivity: "base",
       }),
@@ -68,7 +86,7 @@ export default function SortBy({
   };
 
   const categoryDescFilter = () => {
-    const sorted = [...items].sort((a, b) =>
+    const sorted = [...getSource()].sort((a, b) =>
       (b.category ?? "").localeCompare(a.category ?? "", "es", {
         sensitivity: "base",
       }),
@@ -77,24 +95,52 @@ export default function SortBy({
   };
 
   const options = [
+    { key: "paid", label: tr("Pagado"), sort: PaidFilter },
+    { key: "pending", label: tr("Pendiente"), sort: PendingFilter },
+    { key: "overdue", label: tr("Vencido"), sort: OverdueFilter },
+
     { key: "dateAsc", label: tr("Fecha (Asc)"), sort: dateAscFilter },
     { key: "dateDesc", label: tr("Fecha (desc)"), sort: dateDescFilter },
     { key: "importDesc", label: tr("Importe (desc)"), sort: importDescFilter },
     { key: "importAsc", label: tr("Importe (asc)"), sort: importAscFilter },
-    { key: "providerDesc", label: tr("Proveedor (desc)"), sort: providerDescFilter },
-    { key: "providerAsc", label: tr("Proveedor (asc)"), sort: providerAscFilter },
-    { key: "categoryAsc", label: tr("Categoría (Asc)"), sort: categoryAscFilter },
-    { key: "categoryDesc", label: tr("Categoría (desc)"), sort: categoryDescFilter },
+    {
+      key: "providerDesc",
+      label: tr("Proveedor (desc)"),
+      sort: providerDescFilter,
+    },
+    {
+      key: "providerAsc",
+      label: tr("Proveedor (asc)"),
+      sort: providerAscFilter,
+    },
+    {
+      key: "categoryAsc",
+      label: tr("Categoría (Asc)"),
+      sort: categoryAscFilter,
+    },
+    {
+      key: "categoryDesc",
+      label: tr("Categoría (desc)"),
+      sort: categoryDescFilter,
+    },
   ];
 
   const handleToggle = (option: (typeof options)[number]) => {
     if (selected === option.key) {
+      if (originalRef.current) {
+        setInvoiceState(originalRef.current);
+        originalRef.current = null;
+      }
       setSelected(null);
       return;
+    }
+    if (originalRef.current === null) {
+      originalRef.current = [...items];
     }
     setSelected(option.key);
     option.sort();
   };
+
   return (
     <div className="relative">
       <button

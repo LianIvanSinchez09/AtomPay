@@ -12,6 +12,7 @@ import {
 import "./billing.css";
 import {
   getServices,
+  updateInvoice,
   uploadManualInvoice,
 } from "../../services/billingService";
 import type { DisplayCategory, Invoice } from "../../types/types";
@@ -39,7 +40,7 @@ export default function ManageinvoicesPanel({
   onChanged,
 }: ManageinvoicesPanelProps) {
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [ConfirmMarkAsPaid, setConfirmMarkAsPaid] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [services, setServices] = useState<BillableService[]>([]);
@@ -98,15 +99,15 @@ export default function ManageinvoicesPanel({
     }
   };
 
-  const handleDelete = async (invoice: Invoice) => {
+  const handleMarkAsPaid = async (invoice: Invoice) => {
     setBusyId(invoice.id);
     setActionError(null);
-
     try {
-      await deleteInvoice(invoice.id);
-      setConfirmDeleteId(null);
+      invoice.status = "Pagado"
+      await updateInvoice(invoice.id, invoice)
+      setConfirmMarkAsPaid(null);
       setFeedback(
-        tr("Se eliminó el comprobante de {service} del {date}.", {
+        tr("Se cambio a pago {service} del {date}.", {
           service: invoice.service,
           date: dateFormat(invoice.issueDate),
         }),
@@ -210,12 +211,12 @@ export default function ManageinvoicesPanel({
         <InvoiceContainer
           invoices={invoiceState}
           busyId={busyId}
-          confirmDeleteId={confirmDeleteId}
+          ConfirmMarkAsPaid={ConfirmMarkAsPaid}
           categories={categories}
           onMove={handleMove}
-          onDelete={handleDelete}
-          onAskDelete={setConfirmDeleteId}
-          onCancelDelete={() => setConfirmDeleteId(null)}
+          MarkAsPaid={handleMarkAsPaid}
+          onAskDelete={setConfirmMarkAsPaid}
+          onCancelDelete={() => setConfirmMarkAsPaid(null)}
         />
       )}
     </motion.section>
