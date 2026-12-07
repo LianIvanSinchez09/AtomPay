@@ -16,6 +16,7 @@ import type {
   AtomScoreProps,
 } from "../../types/analysisComponents";
 import { tr } from "../../i18n/translate";
+import { createAtomScore, getAtomScore, updateAtomScore } from "../../services/atomscoreService";
 
 const LEVEL_STYLES: Record<AnalysisScore["level"], AtomScoreLevelStyle> = {
   Excelente: {
@@ -69,6 +70,11 @@ const IMPACT_STYLES: Record<
 };
 
 export default function AtomScore({ score }: AtomScoreProps) {
+
+  const user = localStorage.getItem("user")
+  const userId = user.id
+  const atomscore = getAtomScore(userId)
+  updateAtomScore(userId, score.value, score.recommendation)
   const safeScore = Math.min(100, Math.max(0, score.value));
   const style = LEVEL_STYLES[score.level];
   const StatusIcon = style.icon;

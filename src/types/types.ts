@@ -1,6 +1,23 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
+export type AtomScoreLevel = string;
+
+export interface AtomScoreInput {
+  value: number;
+  level: AtomScoreLevel;
+}
+
+export interface AtomScore {
+  id: string;
+  userId: string;
+  score: number | string;
+  level: string;
+  recommendation: string | null;
+  calculatedAt: string;
+  createdAt: string;
+}
+
 export interface InputBoxProps {
   inputRef: React.RefObject<HTMLInputElement | null>;
   fn: (message: string) => void;
@@ -23,7 +40,6 @@ export interface Message {
   input: string;
   user: "user" | "assistant";
 }
-
 
 export interface FormListStep {
   id: string;
@@ -48,7 +64,6 @@ export interface FormListProps {
 }
 
 export type Status = "complete" | "current" | "upcoming";
-
 
 export interface ScanNotificationsResponse {
   skipped: boolean;
@@ -135,7 +150,6 @@ export type ManageinvoicesPanelProps = {
   onChanged: () => Promise<unknown> | void;
 };
 
-
 export type InvoiceContainerProps = {
   invoices: InvoiceType[];
   categories: DisplayCategory[];
@@ -205,9 +219,9 @@ export type MotionButtonProps = {
 };
 
 export type NavItemProps = {
-  itemsCenter?: boolean
+  itemsCenter?: boolean;
   label: string;
-  flexCol: boolean
+  flexCol: boolean;
   icon: LucideIcon;
   active: boolean;
   onClick: () => void;
@@ -238,37 +252,35 @@ export interface serviceItems {
 }
 
 export type NavGroupProps = {
-  itemsCenter?: boolean
+  itemsCenter?: boolean;
   items: NavGroupItem[];
   layoutId: string;
 };
 
 export interface customWidth {
-  xs: "w-32"
+  xs: "w-32";
   sm: "w-64";
   md: "w-80";
   lg: "w-96";
-  xl: "w-120"
+  xl: "w-120";
 }
 
-
-
-export type widthSize = keyof customWidth 
+export type widthSize = keyof customWidth;
 
 //este es medio temporal hasta que tengamos hechas las paginas pero eso
 //va en otra branch
 export interface serviceItems {
-  path: string
+  path: string;
   label: string;
   icon: LucideIcon;
-} 
+}
 export interface SidepanelChildren {
   width: widthSize;
   mainTitle?: boolean;
 }
 
 export interface SidepanelProps extends SidepanelChildren {
-  children: React.ReactNode
+  children: React.ReactNode;
   hoverExpand?: boolean;
 }
 
@@ -382,4 +394,3 @@ export type DisplayCategory = ServiceCategory & {
   id: string | null;
   invoiceCount: number;
 };
-
