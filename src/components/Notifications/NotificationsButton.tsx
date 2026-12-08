@@ -8,20 +8,25 @@ import {
   updateNotifications,
   markAllNotificationsAsRead,
 } from "../../services/notificationService";
-import { tr } from "../../i18n/translate";
 
 const PATH = "/dashboard/notifications";
 
-const SCAN_INTERVAL_MS = 1 * 60 * 1000;
+const SCAN_INTERVAL_MS = 35 * 60 * 1000;
 const CHECK_EVERY_MS = 30 * 1000;
 
 const NotificationsButton = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
+  const [items, setItems] = useState<NotificationItem[]>([]);
+  const [, setLoading] = useState(true);
+  const [, setError] = useState<string | null>(null);
+
   const lastScan = useRef<Date>(new Date());
   const scanning = useRef(false);
-  const { items, setItems, refetch } = useNotifications();
+
+  const refetchNotifications = useNotifications(setItems, setLoading, setError);
+
   const unreadCount = items.filter((item) => !item.read).length;
   const badge = unreadCount > 99 ? "99+" : unreadCount;
 
@@ -45,22 +50,14 @@ const NotificationsButton = () => {
       if (!localStorage.getItem("token")) return;
       if (document.visibilityState !== "visible") return;
       if (scanning.current) return;
-      if (Date.now() - lastScan.current.getTime() < SCAN_INTERVAL_MS) return;
-      const userStr = localStorage.getItem("user");
-      if (!userStr) return;
-      try {
-        const user = JSON.parse(userStr);
-        if (!user?.googleId) return;
-      } catch {
-        return;
-      }
+      if (lastScan.current.getTime() < SCAN_INTERVAL_MS) return;
       console.log("Running scan");
-
+      
       scanning.current = true;
       try {
         const data = await updateNotifications();
         console.log("scan result:", data);
-        await refetch();
+        await refetchNotifications();
         lastScan.current = new Date();
       } catch (error) {
         console.error("Error running notification scan:", error);
@@ -70,12 +67,12 @@ const NotificationsButton = () => {
     }, CHECK_EVERY_MS);
 
     return () => clearInterval(interval);
-  }, [refetch]);
+  }, [refetchNotifications]);
 
   return (
     <div className="flex gap-3">
       <NavItem
-        label={tr("Notificaciones")}
+        label="Notificaciones"
         icon={Bell}
         flexCol={false}
         active={location.pathname === PATH}
@@ -83,16 +80,20 @@ const NotificationsButton = () => {
         layoutId="active-nav-pill"
         gap={2}
       >
-        {unreadCount > 0 && (
-          <span
-            aria-label={tr("{count} notificaciones sin leer", {
-              count: unreadCount,
-            })}
-            className="pointer-events-none flex rounded-full justify-center absolute min-w-4 px-1 h-4 items-center bg-[#616F39] text-xs font-bold leading-none text-white"
-          >
-            {badge}
-          </span>
-        )}
+      {unreadCount > 0 && (
+      <span
+        aria-label={`${unreadCount} notificaciones sin leer`}
+        className="pointer-events-none flex justify-center absolute items-center bg-[#616F39] font-bold leading-none text-white"
+        style={
+          {
+            borderRadius: "50px",
+            width: "20px",
+          }
+        }
+      >
+        {badge}
+      </span>
+      )}
       </NavItem>
     </div>
   );

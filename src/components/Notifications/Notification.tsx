@@ -73,7 +73,7 @@ export default function NotificationCard({
       className="list-none"
     >
       <Link
-        to="/dashboard/admin-servicios/comprobantes"
+        to="/dashboard/billing"
         onClick={() => {
           if (!read) onRead(id);
         }}

@@ -1,28 +1,26 @@
-import { useCallback, useEffect, useState } from "react";
+
+import { useCallback, useEffect } from "react";
 import { getNotifications } from "../services/notificationService";
 import { errorMessage } from "../services/apiError";
-import type { NotificationItem } from "../types/notification";
 
-export function useNotifications() {
-  const [items, setItems] = useState<NotificationItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
+export function useNotifications(
+  setNotificationState,
+  setLoading,
+  setError
+) {
   const refetch = useCallback(async (signal?: AbortSignal) => {
     try {
       const notis = await getNotifications({ signal });
-      if (!signal?.aborted) {
-        setItems(notis);
-        setError(null);
-      }
+      setNotificationState(notis);
       return notis;
     } catch (err) {
       if (!signal?.aborted) {
         setError(errorMessage(err));
       }
+
       throw err;
     }
-  }, []);
+  }, [setNotificationState, setError]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -36,7 +34,7 @@ export function useNotifications() {
       });
 
     return () => controller.abort();
-  }, [refetch]);
+  }, [refetch, setLoading]);
 
-  return { items, setItems, loading, error, refetch };
+  return refetch;
 }
