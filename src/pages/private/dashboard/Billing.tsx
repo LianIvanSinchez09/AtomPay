@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   AlertCircle,
@@ -16,7 +16,6 @@ import {
 import ManageinvoicesPanel from "../../../components/billing/ManageInvoicesPanel.tsx";
 import AdminPageLayout from "./AdminServices/AdminPageLayout";
 import { useAdminServicesData } from "./AdminServices/useAdminServicesData";
-
 
 import { getDolar } from "../../../services/api";
 
@@ -119,9 +118,6 @@ export default function Billing() {
   );
 
   console.log(displayedCategories);
-  
-
-
 
   const toggleCurrency = async () => {
     const next = !showUsd;
@@ -149,9 +145,13 @@ export default function Billing() {
     }
   };
 
-  const totalPending = invoices
-    .filter((invoice) => invoice.status !== "Pagado")
-    .reduce((total, invoice) => total + invoice.amount, 0);
+  const totalPending = useMemo(
+    () =>
+      invoices
+        .filter((invoice) => invoice.status !== "Pagado") // Pendiente + Vencido
+        .reduce((total, invoice) => total + (Number(invoice.amount) || 0), 0),
+    [invoices],
+  );
 
   const pendingDisplay =
     showUsd && usdRate

@@ -8,6 +8,15 @@ export interface AtomScoreInput {
   level: AtomScoreLevel;
 }
 
+export interface InvoiceProps {
+  chosen: Invoice[]
+  invoice: Invoice;
+  categories: DisplayCategory[];
+  busyId: string | null;
+  onMove: (invoice: Invoice, category: string) => void;
+  onChangeStatus: (invoice: Invoice, status: string) => void;
+}
+
 export interface AtomScore {
   id: string;
   userId: string;
@@ -151,14 +160,14 @@ export type ManageinvoicesPanelProps = {
 };
 
 export type InvoiceContainerProps = {
-  invoices: InvoiceType[];
+  chosen: Invoice[];
+  invoices: Invoice[];
   categories: DisplayCategory[];
   busyId: string | null;
-  confirmDeleteId: string | null;
-  onMove: (invoice: InvoiceType, category: string) => void;
-  onDelete: (invoice: InvoiceType) => void;
-  onAskDelete: (id: string) => void;
-  onCancelDelete: () => void;
+  invoicesBulkSelected: string[];
+  handleCheckbox: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  onMove: (invoice: Invoice, category: string) => void | Promise<void>;
+  onChangeStatus: (invoice: Invoice, status: string) => void | Promise<void>;
 };
 
 export type SortByProps = {

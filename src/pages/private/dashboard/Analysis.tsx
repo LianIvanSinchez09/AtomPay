@@ -55,6 +55,10 @@ export default function Analysis() {
     }
   }, []);
 
+
+  console.log(data);
+  
+
   useEffect(() => {
     void load();
   }, [load]);

@@ -16,9 +16,23 @@ export async function getBillingOverview(): Promise<Invoice[]> {
 }
 
 export async function updateInvoice(invoiceId, input): Promise<Invoice[]> {
-  const { data } = await api.patch<{ invoices: Invoice[] }>(`/billing/invoices/${invoiceId}`, input);
+  const { data } = await api.patch<{ invoices: Invoice[] }>(
+    `/billing/invoices/${invoiceId}`,
+    input,
+  );
 
-  return data.invoices
+  return data.invoices;
+}
+
+export async function updateBulkInvoice(
+  ids: string[],
+  status: string,
+): Promise<Invoice[]> {
+  const { data } = await api.patch<{ invoices: Invoice[] }>(
+    `/billing/invoices`,
+    { ids, status },
+  );
+  return data;
 }
 
 /**
