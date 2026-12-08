@@ -19,11 +19,10 @@ export const createAtomScore = async (
 };
 
 export const updateAtomScore = async (
-  id: string,
   score: AtomScoreInput,
   recommendation?: string,
 ): Promise<AtomScore> => {
-  const { data } = await api.patch<AtomScore>(`/atomScore/${id}`, {
+  const { data } = await api.patch<AtomScore>("/atomScore", {
     score,
     recommendation,
   });

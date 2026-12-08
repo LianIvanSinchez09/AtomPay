@@ -12,22 +12,16 @@ import { tr } from "../../i18n/translate";
 
 const PATH = "/dashboard/notifications";
 
-const SCAN_INTERVAL_MS = 35 * 60 * 1000;
+const SCAN_INTERVAL_MS = 1 * 60 * 1000;
 const CHECK_EVERY_MS = 30 * 1000;
 
 const NotificationsButton = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [items, setItems] = useState<NotificationItem[]>([]);
-  const [, setLoading] = useState(true);
-  const [, setError] = useState<string | null>(null);
-
   const lastScan = useRef<Date>(new Date());
   const scanning = useRef(false);
-
-  const refetchNotifications = useNotifications(setItems, setLoading, setError);
-
+  const { items, setItems, refetch } = useNotifications();
   const unreadCount = items.filter((item) => !item.read).length;
   const badge = unreadCount > 99 ? "99+" : unreadCount;
 
@@ -51,7 +45,7 @@ const NotificationsButton = () => {
       if (!localStorage.getItem("token")) return;
       if (document.visibilityState !== "visible") return;
       if (scanning.current) return;
-      if (lastScan.current.getTime() < SCAN_INTERVAL_MS) return;
+      if (Date.now() - lastScan.current.getTime() < SCAN_INTERVAL_MS) return;
       const userStr = localStorage.getItem("user");
       if (!userStr) return;
       try {
@@ -61,12 +55,12 @@ const NotificationsButton = () => {
         return;
       }
       console.log("Running scan");
-      
+
       scanning.current = true;
       try {
         const data = await updateNotifications();
         console.log("scan result:", data);
-        await refetchNotifications();
+        await refetch();
         lastScan.current = new Date();
       } catch (error) {
         console.error("Error running notification scan:", error);
@@ -76,7 +70,7 @@ const NotificationsButton = () => {
     }, CHECK_EVERY_MS);
 
     return () => clearInterval(interval);
-  }, [refetchNotifications]);
+  }, [refetch]);
 
   return (
     <div className="flex gap-3">
@@ -91,7 +85,9 @@ const NotificationsButton = () => {
       >
         {unreadCount > 0 && (
           <span
-            aria-label={tr("{count} notificaciones sin leer", { count: unreadCount })}
+            aria-label={tr("{count} notificaciones sin leer", {
+              count: unreadCount,
+            })}
             className="pointer-events-none flex rounded-full justify-center absolute min-w-4 px-1 h-4 items-center bg-[#616F39] text-xs font-bold leading-none text-white"
           >
             {badge}

@@ -31,10 +31,6 @@ import { source } from "motion/react-client";
 import type { ManageinvoicesPanelProps } from "../../types/types";
 import { tr } from "../../i18n/translate";
 
-/**
- * Listado de comprobantes: cambiar de categoría, abrir el mail original o
- * eliminar el comprobante. Eliminar no borra el mail.
- */
 export default function ManageinvoicesPanel({
   invoices,
   categories,
@@ -132,6 +128,13 @@ export default function ManageinvoicesPanel({
         ...selectedData,
         status,
       });
+
+      setInvoiceState((prev) =>
+        prev.map((invoice) =>
+          invoice.id === selectedData.id ? { ...invoice, status } : invoice,
+        ),
+      );
+
       setFeedback(
         tr("El comprobante de {service} cambió de {previous} a {status}.", {
           service: selectedData.service,
@@ -151,13 +154,20 @@ export default function ManageinvoicesPanel({
     setActionError(null);
     try {
       const updated = await updateBulkInvoice(ids, status);
-      const count = updated.length
+      const count = updated.length;
       setFeedback(
         tr("Se cambió el estado de {count} comprobantes a {status}.", {
           count: count,
           status,
         }),
       );
+
+      setInvoiceState((prev) =>
+        prev.map((invoice) =>
+          ids.includes(invoice.id) ? { ...invoice, status } : invoice,
+        ),
+      );
+
       await onChanged();
     } catch (requestError) {
       setActionError(errorMessage(requestError));
@@ -249,6 +259,7 @@ export default function ManageinvoicesPanel({
             setInvoiceState={setInvoiceState}
           />
           <input
+          type="text"
             placeholder={tr("Buscar...")}
             className="bg-[#181d1c] rounded-4xl p-2 w-full"
             onChange={(e) => search(e.target.value)}

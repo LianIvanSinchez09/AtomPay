@@ -93,6 +93,10 @@ export default function Billing() {
     }
   }, []);
 
+
+  console.log(invoices);
+  
+
   const loadCategories = useCallback(async () => {
     try {
       setCategoryRows(await getCategories());

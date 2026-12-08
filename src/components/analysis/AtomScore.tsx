@@ -7,16 +7,17 @@ import {
   TrendingUp,
 } from "lucide-react";
 
-import type {
-  AnalysisFactor,
-  AnalysisScore,
-} from "../../types/analysis";
+import type { AnalysisFactor, AnalysisScore } from "../../types/analysis";
 import type {
   AtomScoreLevelStyle,
   AtomScoreProps,
 } from "../../types/analysisComponents";
 import { tr } from "../../i18n/translate";
-import { createAtomScore, getAtomScore, updateAtomScore } from "../../services/atomscoreService";
+import {
+  createAtomScore,
+  getAtomScore,
+  updateAtomScore,
+} from "../../services/atomscoreService";
 
 const LEVEL_STYLES: Record<AnalysisScore["level"], AtomScoreLevelStyle> = {
   Excelente: {
@@ -70,11 +71,12 @@ const IMPACT_STYLES: Record<
 };
 
 export default function AtomScore({ score }: AtomScoreProps) {
-
-  const user = localStorage.getItem("user")
-  const userId = user.id
-  const atomscore = getAtomScore(userId)
-  updateAtomScore(userId, score.value, score.recommendation)
+  const user = localStorage.getItem("user");
+  const userId = user.id;
+  const atomscore = getAtomScore(userId);
+  console.log(score);
+  
+  updateAtomScore(score.value, score.recommendation);
   const safeScore = Math.min(100, Math.max(0, score.value));
   const style = LEVEL_STYLES[score.level];
   const StatusIcon = style.icon;
@@ -97,9 +99,15 @@ export default function AtomScore({ score }: AtomScoreProps) {
           </div>
 
           <div>
-            <h2 className="font-bold text-slate-900 dark:text-white">{" "}{tr("AtomScore")}{" "}</h2>
+            <h2 className="font-bold text-slate-900 dark:text-white">
+              {" "}
+              {tr("AtomScore")}{" "}
+            </h2>
 
-            <p className="text-sm text-slate-500 dark:text-gray-400">{" "}{tr("Salud de tus gastos")}{" "}</p>
+            <p className="text-sm text-slate-500 dark:text-gray-400">
+              {" "}
+              {tr("Salud de tus gastos")}{" "}
+            </p>
           </div>
         </div>
 
@@ -160,7 +168,10 @@ export default function AtomScore({ score }: AtomScoreProps) {
               {safeScore}
             </motion.span>
 
-            <span className="text-xs text-slate-500 dark:text-gray-400">{" "}{tr("de 100")}{" "}</span>
+            <span className="text-xs text-slate-500 dark:text-gray-400">
+              {" "}
+              {tr("de 100")}{" "}
+            </span>
           </div>
         </div>
 
@@ -174,9 +185,7 @@ export default function AtomScore({ score }: AtomScoreProps) {
             {score.level}
           </div>
 
-          <h3 className={`text-2xl font-bold ${style.color}`}>
-            {score.level}
-          </h3>
+          <h3 className={`text-2xl font-bold ${style.color}`}>{score.level}</h3>
 
           <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-gray-400">
             {score.description}
@@ -186,7 +195,10 @@ export default function AtomScore({ score }: AtomScoreProps) {
             className={`mt-4 rounded-xl border p-4 text-sm leading-6
                         ${style.border} ${style.bg}`}
           >
-            <span className={`font-semibold ${style.color}`}>{" "}{tr("💡 Recomendación")}{" "}</span>
+            <span className={`font-semibold ${style.color}`}>
+              {" "}
+              {tr("💡 Recomendación")}{" "}
+            </span>
 
             <p className="mt-1 text-slate-600 dark:text-gray-300">
               {score.recommendation}
@@ -198,9 +210,15 @@ export default function AtomScore({ score }: AtomScoreProps) {
       {/* FACTORES */}
       <div className="mt-8 space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{" "}{tr("Cómo se calcula")}{" "}</h3>
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+            {" "}
+            {tr("Cómo se calcula")}{" "}
+          </h3>
 
-          <span className="text-xs text-slate-400 dark:text-gray-500">{" "}{tr("Ponderado sobre 100")}{" "}</span>
+          <span className="text-xs text-slate-400 dark:text-gray-500">
+            {" "}
+            {tr("Ponderado sobre 100")}{" "}
+          </span>
         </div>
 
         {score.factors.map((factor) => {
