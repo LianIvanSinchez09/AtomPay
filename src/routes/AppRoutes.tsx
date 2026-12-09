@@ -4,7 +4,6 @@ import Home from "../pages/public/Home/Home";
 import Login from "../pages/public/Login/Login.tsx";
 import Register from "../pages/public/Register/Register.tsx";
 import AdminAddService from "../pages/private/dashboard/AdminServices/AdminAddService.tsx";
-import AdminComprobante from "../pages/private/dashboard/AdminServices/AdminComprobantes.tsx";
 import AdminUploadInvoice from "../pages/private/dashboard/AdminServices/AdminUploadInvoice.tsx";
 import Notifications from "../pages/private/Notifications.tsx";
 
@@ -43,10 +42,6 @@ const AppRoutes = () => {
           <Route path="settings" element={<Settings />} />
           <Route path="admin-services" element={<AdminServices />} />
           <Route path="admin-servicios/agregar" element={<AdminAddService />} />
-          <Route
-            path="admin-servicios/comprobantes"
-            element={<AdminComprobante />}
-          />
           <Route
             path="admin-servicios/cargar"
             element={<AdminUploadInvoice />}

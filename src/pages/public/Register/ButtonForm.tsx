@@ -5,7 +5,6 @@ const ButtonForm = ({ fn, param, text, p }: ButtonFormProps) => {
   const handleCheck = () => {
     fn(param);
   };
-
   return (
     <button
       type="button"

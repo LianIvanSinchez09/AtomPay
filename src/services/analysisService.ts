@@ -13,7 +13,6 @@ import type {
  */
 export async function getAnalysis(): Promise<AnalysisPayload> {
   const { data } = await api.get<{ analysis: AnalysisPayload }>("/analysis");
-
   return data.analysis;
 }
 

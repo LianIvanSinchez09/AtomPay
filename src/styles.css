@@ -3,7 +3,35 @@
 /* El tema se alterna con la clase `.dark` en <html> (Ajustes > Apariencia). */
 @custom-variant dark (&:where(.dark, .dark *));
 
-body { 
-    background-color: #E8F5E9;
+h1 {
+  font-size: 2.5rem;
+}
+
+h2 {
+  font-size: 1.80rem;
+}
+
+h3 {
+  font-size: 1.50rem;
+}
+
+p {
+  font-size: 1rem;
+}
+
+span {
     font-size: 1.2rem;
+}
+
+.atomscore {
+    font-size: 1.4rem !important;
+}
+
+button {
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.meta-label {
+    font-size: 1rem !important;
 }

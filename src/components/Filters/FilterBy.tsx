@@ -4,7 +4,11 @@ import { AnimatePresence, motion } from "motion/react";
 import type { Invoice, filterByProps } from "../../types/types";
 import { tr } from "../../i18n/translate";
 
-export default function FilterBy({ label, items = [], setInvoiceState }: filterByProps) {
+export default function FilterBy({
+  label,
+  items = [],
+  setInvoiceState,
+}: filterByProps) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string[]>([]);
 
@@ -82,14 +86,16 @@ export default function FilterBy({ label, items = [], setInvoiceState }: filterB
                 </label>
               </li>
             ))}
-
             {selected.length > 0 && (
               <li>
                 <button
                   type="button"
                   onClick={clearAll}
                   className="w-full rounded-lg px-2 py-1.5 text-left text-xs opacity-70 hover:opacity-100"
-                >{" "}{tr("Limpiar filtro")}{" "}</button>
+                >
+                  {" "}
+                  {tr("Limpiar filtro")}{" "}
+                </button>
               </li>
             )}
           </motion.ul>

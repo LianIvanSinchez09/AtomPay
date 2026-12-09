@@ -5,29 +5,17 @@ import { ChatBot } from "../../types/types";
 import { JSX } from "react";
 import InputBox from "../../components/Atomcito/InputBox.tsx";
 import Conversation from "../../components/Atomcito/Conversation.tsx";
+import { trainChatBot } from "../../services/chatservice.ts";
 
-const chatBotConfig: ChatBot = {
-  webhookUrl:
-    "https://atominc.app.n8n.cloud/webhook/24025a49-a0ec-457a-ac95-4f0ead3baabe/chat",
-  webhookConfig: {
-    method: "POST",
-    headers: {},
-  },
-  target: "#n8n-chat",
-  mode: "window",
-  chatInputKey: "chatInput",
-  chatSessionKey: "sessionId",
-  loadPreviousSession: true,
-  metadata: {},
-  showWelcomeScreen: false,
-  defaultLanguage: "en",
-  initialMessages: ["Hola! 👋", "Soy Atomcito, ¿En qué te puedo ayudar hoy?"],
-  enableStreaming: false,
-};
 
 const Atomcito = (): JSX.Element => {
+
+  const user = JSON.parse(localStorage.getItem("user"))
+
+  trainChatBot(user.id)
+
   return(
-    <div className="absolute w-full right-0">
+    <div className="h-full w-full">
       <Conversation/>
     </div>
   )

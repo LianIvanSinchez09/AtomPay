@@ -24,13 +24,6 @@ export default function AnalysisHeader({
     >
       <div>
         <div className="mb-2 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#CDE8E5] dark:bg-[#3E432E]">
-            <BarChart3
-              size={23}
-              className="text-[#4D869C] dark:text-[#A7D129]"
-            />
-          </div>
-
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white">{" "}{tr("Análisis")}{" "}</h1>
         </div>
 

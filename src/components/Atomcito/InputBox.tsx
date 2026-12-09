@@ -1,4 +1,3 @@
-
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { InputBoxProps } from "../../types/types";
@@ -22,7 +21,7 @@ const InputBox = ({ inputRef, fn, disabled }: InputBoxProps) => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="fixed bottom-0 right-0 p-5 flex bg-linear-to-t  "
+      className="w-full shrink-0 p-5"
     >
       <div className="bg-[#181d1c] flex justify-between p-3 w-full rounded-full">
 

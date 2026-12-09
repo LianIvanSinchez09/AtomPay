@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import type { StatCardProps } from "../../types/analysisComponents";
 import { tr } from "../../i18n/translate";
+import { CARD, CardGlow, ICON_CHIP } from "./analysisTheme";
 
 export default function StatCard({
   title,
@@ -19,16 +20,15 @@ export default function StatCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
-      className="rounded-2xl border border-[#CDE8E5] bg-white p-5 shadow-sm
-                 dark:border-[#3E432E] dark:bg-[#000000]"
+      className={`${CARD} flex min-h-40 flex-col p-5`}
     >
-      <div className="flex items-start justify-between">
-        <div>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <p className="text-sm font-medium text-slate-500 dark:text-gray-400">
             {title}
           </p>
 
-          <h3 className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+          <h3 className="mt-2 wrap-break-word text-xl font-bold text-slate-900 sm:text-2xl dark:text-white">
             {value}
           </h3>
 
@@ -37,13 +37,6 @@ export default function StatCard({
               {description}
             </p>
           )}
-        </div>
-
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF7FF] dark:bg-[#3E432E]">
-          <Icon
-            size={20}
-            className="text-[#4D869C] dark:text-[#A7D129]"
-          />
         </div>
       </div>
 
@@ -58,7 +51,9 @@ export default function StatCard({
           }`}
         >
           {unchanged ? "→" : increased ? "↑" : "↓"}{" "}
-          {Math.abs(trend as number).toFixed(1)}{tr("% vs. mes anterior")}{" "}</div>
+          {Math.abs(trend as number).toFixed(1)}
+          {tr("% vs. mes anterior")}
+        </div>
       )}
     </motion.div>
   );

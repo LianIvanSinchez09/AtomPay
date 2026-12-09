@@ -16,12 +16,6 @@ const INITIAL_FILTERS: SimulationServiceFilters = {
   onlyFlexible: false,
 };
 
-/**
- * Lista filtrable de servicios activos del modo manual.
- *
- * Filtros: texto, categoría, "solo con cambios" y "solo flexibles". Cada
- * tarjeta delega el cambio en `onChange`, que administra `Simulator.tsx`.
- */
 export default function SimulationServiceList({
   services,
   drafts,
@@ -86,7 +80,7 @@ export default function SimulationServiceList({
     setFilters((current) => ({ ...current, ...value }));
 
   return (
-    <section className="rounded-2xl border border-[#CDE8E5] bg-white p-4 shadow-sm dark:border-[#3E432E] dark:bg-black">
+    <section className="border border-[#CDE8E5] bg-white p-4 shadow-sm dark:border-[#3E432E] dark:bg-black">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
@@ -103,7 +97,7 @@ export default function SimulationServiceList({
           <button
             type="button"
             onClick={() => setFilters(INITIAL_FILTERS)}
-            className="flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium text-slate-500 transition hover:bg-[#EEF7FF] hover:text-[#4D869C] dark:text-gray-400 dark:hover:bg-[#3E432E] dark:hover:text-[#A7D129]"
+            className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-500 transition hover:bg-[#EEF7FF] hover:text-[#4D869C] dark:text-gray-400 dark:hover:bg-[#3E432E] dark:hover:text-[#A7D129]"
           >
             <X size={13} />{" "}{tr("Limpiar filtros")}{" "}</button>
         )}
@@ -122,7 +116,7 @@ export default function SimulationServiceList({
             onChange={(event) => patch({ search: event.target.value })}
             placeholder={tr("Buscar servicio, categoría o proveedor")}
             aria-label={tr("Buscar servicios")}
-            className="w-full rounded-xl border border-[#CDE8E5] bg-white py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-[#4D869C] focus:ring-2 focus:ring-[#4D869C]/20 dark:border-[#616F39] dark:bg-[#3E432E] dark:text-white"
+            className="w-full border border-[#CDE8E5] bg-white py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-[#4D869C] focus:ring-2 focus:ring-[#4D869C]/20 dark:border-[#616F39] dark:bg-[#000000] dark:text-white"
           />
         </div>
 

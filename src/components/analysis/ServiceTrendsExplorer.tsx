@@ -36,6 +36,7 @@ import {
   trendMeta,
 } from "./analysisMeta";
 import { tr } from "../../i18n/translate";
+import { CARD, CardGlow, ICON_CHIP, PANEL } from "./analysisTheme";
 
 const severityWeight: Record<ServiceAnomalySeverity, number> = {
   high: 3,
@@ -75,16 +76,13 @@ export default function ServiceTrendsExplorer({
   const counts = useMemo(
     () => ({
       all: trends.length,
-      anomaly: trends.filter((trend) =>
-        anomaliesByService.has(trend.service)
-      ).length,
-      increasing: trends.filter((trend) => trend.trend === "increasing")
+      anomaly: trends.filter((trend) => anomaliesByService.has(trend.service))
         .length,
-      decreasing: trends.filter((trend) => trend.trend === "decreasing")
-        .length,
+      increasing: trends.filter((trend) => trend.trend === "increasing").length,
+      decreasing: trends.filter((trend) => trend.trend === "decreasing").length,
       stable: trends.filter((trend) => trend.trend === "stable").length,
     }),
-    [trends, anomaliesByService]
+    [trends, anomaliesByService],
   );
 
   const filtered = useMemo(() => {
@@ -118,43 +116,37 @@ export default function ServiceTrendsExplorer({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="rounded-2xl border border-[#CDE8E5] bg-white p-6 shadow-sm
-                 dark:border-[#3E432E] dark:bg-[#000000]"
+      className={`${CARD} p-6`}
     >
+      <CardGlow />
+
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF7FF] dark:bg-[#3E432E]">
-            <Activity
-              size={20}
-              className="text-[#4D869C] dark:text-[#A7D129]"
-            />
-          </div>
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="min-w-0">
+            <h2 className="font-bold text-slate-900 dark:text-white">
+              {" "}
+              {tr("Tendencias e historial por servicio")}{" "}
+            </h2>
 
-          <div>
-            <h2 className="font-bold text-slate-900 dark:text-white">{" "}{tr("Tendencias e historial por servicio")}{" "}</h2>
-
-            <p className="text-sm text-slate-500 dark:text-gray-400">{" "}{tr("Evolución de importes y consumo de los últimos 6 meses.")}{" "}</p>
+            <p className="text-sm text-slate-500 dark:text-gray-400">
+              {" "}
+              {tr(
+                "Evolución de importes y consumo de los últimos 6 meses.",
+              )}{" "}
+            </p>
           </div>
         </div>
-
-        <span className="rounded-full border border-[#CDE8E5] px-3 py-1 text-xs font-semibold text-slate-600 dark:border-[#3E432E] dark:text-gray-300">
-          {counts.all}{" "}{tr("servicio(s)")}{" "}</span>
       </div>
 
       {/* BUSCADOR Y FILTROS */}
       <div className="mt-5 flex flex-col gap-3">
         <div className="relative">
-          <Search
-            size={16}
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-          />
-
           <input
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder={tr("Buscar servicio o categoría…")}
-            className="w-full rounded-xl border border-[#CDE8E5] bg-[#EEF7FF]/60 py-2 pl-9 pr-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#4D869C] dark:border-[#3E432E] dark:bg-[#3E432E]/40 dark:text-white dark:focus:border-[#A7D129]"
+            className="w-full border border-[#CDE8E5] bg-[#EEF7FF]/60 p-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#4D869C] dark:border-[#3E432E]/60 dark:bg-black/50 dark:text-white dark:focus:border-[#A7D129]"
           />
         </div>
 
@@ -167,7 +159,7 @@ export default function ServiceTrendsExplorer({
                 key={item.key}
                 type="button"
                 onClick={() => setFilter(item.key)}
-                className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                className={`border px-3 py-1.5 text-xs font-semibold transition ${
                   active
                     ? "border-[#4D869C] bg-[#4D869C] text-white dark:border-[#A7D129] dark:bg-[#A7D129] dark:text-black"
                     : "border-[#CDE8E5] text-slate-600 hover:border-[#4D869C] hover:text-[#4D869C] dark:border-[#3E432E] dark:text-gray-300 dark:hover:border-[#A7D129] dark:hover:text-[#A7D129]"
@@ -186,24 +178,24 @@ export default function ServiceTrendsExplorer({
           })}
         </div>
       </div>
-
-      {/* LISTA */}
       {filtered.length > 0 ? (
         <div className="mt-5 space-y-3">
           {filtered.map((trend) => {
             const meta = trendMeta[trend.trend];
             const serviceAnomalies =
               anomaliesByService.get(trend.service) ?? [];
-            const worstSeverity = serviceAnomalies.reduce<
-              ServiceAnomalySeverity | null
-            >((worst, anomaly) => {
-              if (!worst) return anomaly.severity;
+            const worstSeverity =
+              serviceAnomalies.reduce<ServiceAnomalySeverity | null>(
+                (worst, anomaly) => {
+                  if (!worst) return anomaly.severity;
 
-              return severityWeight[anomaly.severity] >
-                severityWeight[worst]
-                ? anomaly.severity
-                : worst;
-            }, null);
+                  return severityWeight[anomaly.severity] >
+                    severityWeight[worst]
+                    ? anomaly.severity
+                    : worst;
+                },
+                null,
+              );
 
             const isOpen = expanded === trend.service;
             const TrendIcon =
@@ -216,20 +208,15 @@ export default function ServiceTrendsExplorer({
                     : Activity;
 
             return (
-              <div
-                key={trend.service}
-                className="overflow-hidden rounded-xl border border-[#CDE8E5] dark:border-[#3E432E]"
-              >
+              <div key={trend.service} className={`overflow-hidden ${PANEL}`}>
                 <button
                   type="button"
-                  onClick={() =>
-                    setExpanded(isOpen ? null : trend.service)
-                  }
+                  onClick={() => setExpanded(isOpen ? null : trend.service)}
                   aria-expanded={isOpen}
-                  className="flex w-full flex-wrap items-center gap-3 bg-[#EEF7FF]/60 px-4 py-3 text-left transition hover:bg-[#EEF7FF] dark:bg-[#3E432E]/40 dark:hover:bg-[#3E432E]"
+                  className="flex w-full flex-wrap items-center gap-3 px-4 py-3 text-left transition hover:bg-[#EEF7FF] dark:hover:bg-[#3E432E]/40"
                 >
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${meta.badge}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center`}
                   >
                     <TrendIcon size={18} />
                   </span>
@@ -241,24 +228,26 @@ export default function ServiceTrendsExplorer({
                       </span>
 
                       <span
-                        className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${meta.badge}`}
+                        className={`rounded-full px-2 py-0.5  meta-label border p-1 text-[11px] font-semibold ${meta.badge}`}
                       >
                         {meta.label}
                       </span>
 
                       {worstSeverity && (
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
+                          className={`inline-flex meta-label items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${
                             anomalySeverityMeta[worstSeverity].badge
                           }`}
                         >
-                          <AlertTriangle size={11} />
-                          {serviceAnomalies.length}{" "}{tr("anomalía(s)")}{" "}</span>
+                          {serviceAnomalies.length} {tr("anomalía(s)")}{" "}
+                        </span>
                       )}
                     </span>
 
                     <span className="mt-1 block text-xs text-slate-500 dark:text-gray-400">
-                      {tr(trend.category)} · {trend.invoiceCount}{" "}{tr("factura(s)")}{" "}{trend.lastConsumption !== null &&
+                      {tr(trend.category)} · {trend.invoiceCount}{" "}
+                      {tr("factura(s)")}{" "}
+                      {trend.lastConsumption !== null &&
                         ` · ${formatNumber(trend.lastConsumption)} ${
                           trend.consumptionUnit ?? ""
                         }`}
@@ -281,16 +270,22 @@ export default function ServiceTrendsExplorer({
                               : "text-slate-400"
                       }`}
                     >
-                      {formatSignedPercent(trend.variationPercent)}{" "}{tr("vs. anterior")}{" "}</span>
+                      {formatSignedPercent(trend.variationPercent)}{" "}
+                      {tr("vs. anterior")}{" "}
+                    </span>
                   </span>
 
                   <span className="text-slate-400">
-                    {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                    {isOpen ? (
+                      <ChevronUp size={18} />
+                    ) : (
+                      <ChevronDown size={18} />
+                    )}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-[#CDE8E5] bg-white p-4 dark:border-[#3E432E] dark:bg-black">
+                  <div className="border-t border-[#CDE8E5] bg-white/60 p-4 dark:border-[#3E432E]/60 dark:bg-black/40">
                     <ServiceHistoryChart
                       trend={trend}
                       currency={currency}
@@ -317,7 +312,7 @@ export default function ServiceTrendsExplorer({
                       <MiniStat
                         label={tr("Variación de consumo")}
                         value={formatSignedPercent(
-                          trend.consumptionVariationPercent
+                          trend.consumptionVariationPercent,
                         )}
                       />
                     </div>
@@ -327,7 +322,9 @@ export default function ServiceTrendsExplorer({
                         <Gauge
                           size={16}
                           className="text-[#4D869C] dark:text-[#A7D129]"
-                        />{" "}{tr("Diagnóstico")}{" "}</h4>
+                        />{" "}
+                        {tr("Diagnóstico")}{" "}
+                      </h4>
 
                       {serviceAnomalies.length > 0 ? (
                         <div className="space-y-2">
@@ -338,7 +335,7 @@ export default function ServiceTrendsExplorer({
                             return (
                               <div
                                 key={`${anomaly.type}-${index}`}
-                                className="rounded-lg border border-[#CDE8E5] bg-[#EEF7FF]/60 p-3 dark:border-[#3E432E] dark:bg-[#3E432E]/40"
+                                className="border border-[#CDE8E5] bg-[#EEF7FF]/60 p-3 dark:border-[#3E432E]/60 dark:bg-[#3E432E]/25"
                               >
                                 <div className="flex flex-wrap items-center gap-2">
                                   <span className="text-sm font-semibold text-slate-900 dark:text-white">
@@ -346,7 +343,7 @@ export default function ServiceTrendsExplorer({
                                   </span>
 
                                   <span
-                                    className={`rounded-full border px-2 py-0.5 text-[11px] font-semibold ${severity.badge}`}
+                                    className={`border px-2 py-0.5 text-[11px] font-semibold ${severity.badge}`}
                                   >
                                     {severity.label}
                                   </span>
@@ -366,18 +363,24 @@ export default function ServiceTrendsExplorer({
 
                                 <Link
                                   to={`/dashboard/simulator?service=${encodeURIComponent(
-                                    trend.service
+                                    trend.service,
                                   )}`}
-                                  className="mt-2 inline-flex items-center gap-1 rounded-full border border-[#CDE8E5] bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition hover:border-[#4D869C] hover:text-[#4D869C] dark:border-[#616F39] dark:bg-black dark:text-gray-300 dark:hover:border-[#A7D129] dark:hover:text-[#A7D129]"
+                                  className="mt-2 inline-flex items-center gap-1 border border-[#CDE8E5] bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-600 transition hover:border-[#4D869C] hover:text-[#4D869C] dark:border-[#616F39] dark:bg-black dark:text-gray-300 dark:hover:border-[#A7D129] dark:hover:text-[#A7D129]"
                                 >
-                                  <Calculator size={11} />{" "}{tr("Simular impacto de")}{" "}{trend.service}
+                                  <Calculator size={11} />{" "}
+                                  {tr("Simular impacto de")} {trend.service}
                                 </Link>
                               </div>
                             );
                           })}
                         </div>
                       ) : (
-                        <p className="text-sm text-slate-500 dark:text-gray-400">{" "}{tr("Sin anomalías: el servicio se mantiene en línea con su historial.")}{" "}</p>
+                        <p className="text-sm text-slate-500 dark:text-gray-400">
+                          {" "}
+                          {tr(
+                            "Sin anomalías: el servicio se mantiene en línea con su historial.",
+                          )}{" "}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -387,10 +390,13 @@ export default function ServiceTrendsExplorer({
           })}
         </div>
       ) : (
-        <div className="mt-6 flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#CDE8E5] py-10 text-center dark:border-[#3E432E]">
+        <div className="mt-6 flex flex-col items-center justify-center gap-2  border border-dashed border-[#CDE8E5] py-10 text-center dark:border-[#3E432E]">
           <Activity size={28} className="text-slate-300 dark:text-gray-600" />
 
-          <p className="text-sm text-slate-500 dark:text-gray-400">{" "}{tr("No hay servicios que coincidan con el filtro.")}{" "}</p>
+          <p className="text-sm text-slate-500 dark:text-gray-400">
+            {" "}
+            {tr("No hay servicios que coincidan con el filtro.")}{" "}
+          </p>
         </div>
       )}
     </motion.section>
@@ -399,7 +405,7 @@ export default function ServiceTrendsExplorer({
 
 function MiniStat({ label, value }: MiniStatProps) {
   return (
-    <div className="rounded-lg border border-[#CDE8E5] bg-[#EEF7FF]/60 p-3 dark:border-[#3E432E] dark:bg-[#3E432E]/40">
+    <div className=" border border-[#CDE8E5] bg-[#EEF7FF]/60 p-3 dark:border-[#3E432E]/60 dark:bg-[#3E432E]/25">
       <p className="text-xs font-medium text-slate-500 dark:text-gray-400">
         {label}
       </p>

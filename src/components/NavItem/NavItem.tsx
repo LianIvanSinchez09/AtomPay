@@ -25,6 +25,7 @@ export default function NavItem({
 ${flexCol ? "flex-col" : ""}
         w-full
         items-center
+        cursor-pointer
         justify-center
         rounded-xl
         px-4

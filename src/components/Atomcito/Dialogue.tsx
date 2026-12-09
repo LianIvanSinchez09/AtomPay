@@ -66,4 +66,4 @@ const Dialogue = ({ input, user }: DialogueProps) => {
   );
 };
 
-export default Dialogue;
+export default React.memo(Dialogue);

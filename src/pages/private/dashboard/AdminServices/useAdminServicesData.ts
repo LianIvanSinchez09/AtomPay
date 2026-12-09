@@ -30,13 +30,11 @@ export function useAdminServicesData() {
   const loadAll = useCallback(async () => {
     try {
       setError(null);
-
       const [billingInvoices, billingSources, categories] = await Promise.all([
         getBillingOverview(),
         getServiceSources(),
         getCategories(),
       ]);
-
       setInvoices(billingInvoices);
       setSources(billingSources);
       setCategoryRows(categories);
