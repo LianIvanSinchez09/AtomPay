@@ -1,13 +1,13 @@
 import { api } from "./api";
 import type { SyncResult, GmailAccount } from "../types/types";
 
-const BASE_URL = api.defaults.baseURL ?? "http://localhost:3001/api";
+const BASE_URL = api.defaults.baseURL ?? "/api";
 
 /**
  * Origen del backend (sin el /api). Lo usamos para validar el `postMessage`
  * que emite la página de callback de OAuth, que la sirve el backend.
  */
-export const API_ORIGIN = new URL(BASE_URL).origin;
+export const API_ORIGIN = new URL(BASE_URL, window.location.origin).origin;
 
 /** Devuelve la URL de consentimiento de Google para abrir en un popup. */
 export async function getGmailConnectUrl(): Promise<string> {
