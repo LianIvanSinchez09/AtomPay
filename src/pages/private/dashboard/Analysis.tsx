@@ -56,8 +56,6 @@ export default function Analysis() {
   }, []);
 
 
-  console.log(data);
-  
 
   useEffect(() => {
     void load();
@@ -264,14 +262,14 @@ export default function Analysis() {
             </section>
 
             {/* CONSUMO VS. IMPORTE */}
-            {data.consumption && (
+            {/* {data.consumption && (
               <section className="mt-6">
                 <ConsumptionBreakdown
                   consumption={data.consumption}
                   currency={data.currency}
                 />
               </section>
-            )}
+            )} */}
 
             {/* TENDENCIAS E HISTORIAL POR SERVICIO */}
             <section className="mt-6">

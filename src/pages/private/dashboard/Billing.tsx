@@ -206,7 +206,7 @@ export default function Billing() {
                 <p className="text-sm opacity-70">
                   {tr("Facturas registradas")}
                 </p>
-                <p className="text-2xl font-bold">
+                <p className=" font-bold">
                   {loading ? (
                     <Loader2 size={22} className="animate-spin" />
                   ) : (

@@ -135,7 +135,7 @@ const Conversation = () => {
     setMessages((prev) => [...prev, assistantMessage]);
   };
 
-  console.log(messages);
+  // console.log(messages);
   
 
   return (

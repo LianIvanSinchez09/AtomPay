@@ -159,6 +159,13 @@ export type ManageinvoicesPanelProps = {
   onChanged: () => Promise<unknown> | void;
 };
 
+export type AtomcitoAnswerDrawerProps = {
+  open: boolean;
+  onClose: () => void;
+  title?: string;
+  content: string;
+};
+
 export type InvoiceContainerProps = {
   chosen: Invoice[];
   invoices: Invoice[];

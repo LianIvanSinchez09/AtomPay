@@ -65,7 +65,7 @@ export default function SaveSimulationModal({
         </>
       }
     >
-      <div className="rounded-xl border border-[#CDE8E5] bg-[#F7FCFF] p-3 text-sm dark:border-[#616F39] dark:bg-[#3E432E]/40">
+      <div className="border border-[#CDE8E5] bg-[#F7FCFF] p-3 text-sm dark:border-[#616F39] dark:bg-[#3E432E]/40">
         <p className="font-semibold text-slate-800 dark:text-gray-100">
           {changes}{" "}{tr("cambio")}{changes === 1 ? "" : "s"}{" "}{tr("· Ahorro mensual")}{" "}
           <span className="text-[#4D869C] dark:text-[#A7D129]">

@@ -15,6 +15,7 @@ import type { TopServicesProps, TopServicesBarClickEntry } from "../../types/ana
 import ServiceHistoryDrawer from "./ServiceHistoryDrawer";
 import { formatMoney } from "./analysisMeta";
 import { tr } from "../../i18n/translate";
+import { CARD, CardGlow } from "./analysisTheme";
 
 export default function TopServices({
   data,
@@ -33,30 +34,29 @@ export default function TopServices({
       setSelected(service);
     }
   };
-
   return (
     <>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="rounded-2xl border border-[#CDE8E5] bg-white p-6 shadow-sm
-                   dark:border-[#3E432E] dark:bg-[#000000]"
+        className={`${CARD} p-6`}
       >
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">{" "}{tr("Servicios con mayor gasto")}{" "}</h2>
 
-        <p className="mb-6 text-sm text-slate-500 dark:text-gray-400">{" "}{tr("Los servicios que más impactan en tu presupuesto. Tocá uno para ver su historial.")}{" "}</p>
+        <p className="mb-6 text-sm text-slate-500 dark:text-gray-400">{" "}{tr("Los servicios que más impactan en tu presupuesto.")}{" "}</p>
 
         {hasData ? (
           <>
-            <div className="h-[320px]">
+            {/* El color de la grilla sale de este text-*: stroke="currentColor". */}
+            <div className="h-80 text-[#CDE8E5] dark:text-[#3E432E]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={data}
                   layout="vertical"
                   margin={{ left: 20, right: 20 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="currentColor" />
 
                   <XAxis type="number" tick={{ fontSize: 12 }} />
 
@@ -100,23 +100,9 @@ export default function TopServices({
                 </BarChart>
               </ResponsiveContainer>
             </div>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {data.map((item) => (
-                <button
-                  key={item.service}
-                  type="button"
-                  onClick={() => openService(item.service)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#CDE8E5] px-3 py-1 text-xs font-medium text-slate-600 transition hover:border-[#4D869C] hover:text-[#4D869C] dark:border-[#3E432E] dark:text-gray-300 dark:hover:border-[#A7D129] dark:hover:text-[#A7D129]"
-                >
-                  {item.service}
-                  <ChevronRight size={13} />
-                </button>
-              ))}
-            </div>
           </>
         ) : (
-          <div className="flex h-[320px] flex-col items-center justify-center gap-2 text-center">
+          <div className="flex h-80 flex-col items-center justify-center gap-2 text-center">
             <BarChart3
               size={32}
               className="text-slate-300 dark:text-gray-600"
@@ -126,15 +112,6 @@ export default function TopServices({
           </div>
         )}
       </motion.div>
-
-      {selectedTrend && (
-        <ServiceHistoryDrawer
-          trend={selectedTrend}
-          anomalies={anomalies}
-          currency={currency}
-          onClose={() => setSelected(null)}
-        />
-      )}
     </>
   );
 }

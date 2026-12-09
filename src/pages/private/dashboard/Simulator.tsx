@@ -49,17 +49,6 @@ import type {
 } from "../../../types/simulatorComponents";
 import { tr } from "../../../i18n/translate";
 
-/**
- * Simulador de escenarios de gastos.
- *
- * Flujo:
- *   1. `getSimulationBase` trae servicios y gasto mensual estimado.
- *   2. Cada cambio del usuario se envía a `calculateSimulation` (con debounce)
- *      para que los totales siempre los calcule el backend.
- *   3. El escenario se puede guardar (`saveSimulation`) y volver a cargar.
- *
- * Ruta: `/dashboard/simulator` (ver `routes/AppRoutes.tsx`).
- */
 export default function Simulator() {
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -68,7 +57,6 @@ export default function Simulator() {
   const [drafts, setDrafts] = useState<SimulationDraftMap>({});
   const [mode, setMode] = useState<SimulationMode>("manual");
 
-  /** Meses que el usuario quiere proyectar (1..120). */
   const [horizonMonths, setHorizonMonths] = useState(() =>
     clampHorizonMonths(
       Number(searchParams.get("months") ?? DEFAULT_HORIZON_MONTHS)
@@ -99,8 +87,6 @@ export default function Simulator() {
     useState<SavingsGoalSuggestion | null>(null);
 
   const preselectName = searchParams.get("service");
-
-  /** Carga el punto de partida y los escenarios guardados. */
   const load = useCallback(async (refresh = false) => {
     if (refresh) {
       setRefreshing(true);
@@ -120,7 +106,6 @@ export default function Simulator() {
 
       setBase(baseResult.value);
 
-      // El listado de escenarios no bloquea al simulador.
       if (savedResult.status === "fulfilled") {
         setSaved(savedResult.value);
       }
@@ -137,11 +122,6 @@ export default function Simulator() {
     void load();
   }, [load]);
 
-  /**
-   * Mantiene el horizonte sincronizado con `?months=` para que un enlace
-   * (por ejemplo desde el análisis) pueda abrir el simulador con un plazo ya
-   * elegido.
-   */
   useEffect(() => {
     const param = searchParams.get("months");
 
@@ -152,7 +132,6 @@ export default function Simulator() {
     setHorizonMonths((current) => (current === next ? current : next));
   }, [searchParams]);
 
-  /** Cambia el plazo y lo refleja en la URL (sin recargar la página). */
   const handleHorizonChange = useCallback(
     (months: number) => {
       const next = clampHorizonMonths(months);
@@ -176,7 +155,6 @@ export default function Simulator() {
     [setSearchParams]
   );
 
-  /** Cambios que se envían al backend (solo servicios modificados). */
   const items = useMemo<SimulationInputItem[]>(
     () =>
       Object.entries(drafts)
@@ -190,10 +168,6 @@ export default function Simulator() {
     [drafts]
   );
 
-  /**
-   * Recalcula el escenario con un debounce corto. El backend es la fuente de
-   * verdad de los totales, así el frontend no duplica reglas de negocio.
-   */
   useEffect(() => {
     if (!base) return;
 
@@ -219,7 +193,6 @@ export default function Simulator() {
     };
   }, [base, items, horizonMonths]);
 
-  /** Preselección desde el análisis: `/dashboard/simulator?service=Netflix`. */
   useEffect(() => {
     if (!base || !preselectName) return;
 
@@ -405,7 +378,7 @@ export default function Simulator() {
               onClick={() => void load(true)}
               disabled={refreshing}
               title={tr("Actualizar datos")}
-              className="flex items-center gap-1.5 rounded-xl border border-[#CDE8E5] bg-white px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-[#F7FCFF] disabled:opacity-40 dark:border-[#616F39] dark:bg-black dark:text-gray-300 dark:hover:bg-[#3E432E]"
+              className="flex items-center gap-1.5 border border-[#CDE8E5] bg-white px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-[#F7FCFF] disabled:opacity-40 dark:border-[#616F39] dark:bg-black dark:text-gray-300 dark:hover:bg-[#3E432E]"
             >
               <RefreshCw
                 size={15}
@@ -424,7 +397,7 @@ export default function Simulator() {
                   ? tr("Guardar este escenario")
                   : tr("Ajustá algún servicio para guardar el escenario")
               }
-              className="flex items-center gap-1.5 rounded-xl bg-[#4D869C] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#3d6f83] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#A7D129] dark:text-black dark:hover:bg-[#8fb320]"
+              className="flex items-center gap-1.5 bg-[#4D869C] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#3d6f83] disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#A7D129] dark:text-black dark:hover:bg-[#8fb320]"
             >
               <Save size={15} />{" "}{tr("Guardar escenario")}{" "}</button>
           </div>

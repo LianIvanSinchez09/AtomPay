@@ -10,6 +10,7 @@ import {
 
 import type { CategoryExpensesProps } from "../../types/analysisComponents";
 import { tr } from "../../i18n/translate";
+import { CARD, CardGlow } from "./analysisTheme";
 
 const COLORS = [
   "#4D869C",
@@ -29,6 +30,7 @@ const money = (value: number, currency: string) =>
 export default function CategoryExpenses({
   data,
   currency,
+  inputMessage
 }: CategoryExpensesProps) {
   const hasData = data.length > 0 && data.some((item) => item.value > 0);
 
@@ -37,9 +39,10 @@ export default function CategoryExpenses({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="rounded-2xl border border-[#CDE8E5] bg-white p-6 shadow-sm
-                 dark:border-[#3E432E] dark:bg-[#000000]"
+      className={`${CARD} p-6`}
     >
+      <CardGlow />
+
       <h2 className="text-lg font-bold text-slate-900 dark:text-white">{" "}{tr("Gastos por categoría")}{" "}</h2>
 
       <p className="mb-4 text-sm text-slate-500 dark:text-gray-400">{" "}{tr("Distribución de tus gastos en")}{" "}{currency}.
@@ -59,6 +62,7 @@ export default function CategoryExpenses({
                   outerRadius={90}
                   innerRadius={55}
                   paddingAngle={3}
+                  stroke="none"
                 >
                   {data.map((_, index) => (
                     <Cell

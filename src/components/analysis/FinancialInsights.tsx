@@ -29,6 +29,7 @@ import {
   insightSeverityMeta,
 } from "./analysisMeta";
 import { tr } from "../../i18n/translate";
+import { CARD, CardGlow, ICON_CHIP, PANEL } from "./analysisTheme";
 
 const anomalyKinds: FinancialInsightKind[] = [
   "tariff_hike",
@@ -162,30 +163,19 @@ export default function FinancialInsights({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="rounded-2xl border border-[#CDE8E5] bg-white p-6 shadow-sm
-                 dark:border-[#3E432E] dark:bg-[#000000]"
+      className={`${CARD} p-6`}
     >
-      <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF7FF] dark:bg-[#3E432E]">
-            <AlertTriangle
-              size={20}
-              className="text-[#4D869C] dark:text-[#A7D129]"
-            />
-          </div>
+      <CardGlow />
 
-          <div>
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="min-w-0">
             <h2 className="font-bold text-slate-900 dark:text-white">{" "}{tr("Detección de anomalías y tendencias")}{" "}</h2>
 
             <p className="text-sm text-slate-500 dark:text-gray-400">{" "}{tr("Observaciones priorizadas según su impacto en tu presupuesto.")}{" "}</p>
           </div>
         </div>
-
-        <span className="rounded-full border border-[#CDE8E5] px-3 py-1 text-xs font-semibold text-slate-600 dark:border-[#3E432E] dark:text-gray-300">
-          {counts.all}{" "}{tr("observación(es)")}{" "}</span>
       </div>
-
-      {/* PESTAÑAS */}
       <div className="mb-5 flex flex-wrap gap-2">
         {tabs.map((tab) => {
           const active = filter === tab.key;
@@ -223,15 +213,15 @@ export default function FinancialInsights({
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.06 }}
-                className="flex gap-4 rounded-xl bg-[#EEF7FF] p-4 dark:bg-[#3E432E]"
+                className={`flex gap-4 ${PANEL} p-4`}
               >
-                <div className="mt-0.5">
+                <div className="mt-0.5 shrink-0">
                   {iconFor(kind, severity, insight.type)}
                 </div>
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="font-semibold text-slate-900 dark:text-white">
+                    <h3 className="wrap-break-word font-semibold text-slate-900 dark:text-white">
                       {insight.title}
                     </h3>
 
@@ -248,12 +238,12 @@ export default function FinancialInsights({
                     )}
                   </div>
 
-                  <p className="mt-1 text-sm text-slate-600 dark:text-gray-300">
+                  <p className="mt-1 wrap-break-word text-sm text-slate-600 dark:text-gray-300">
                     {insight.description}
                   </p>
 
                   {insight.recommendation && (
-                    <p className="mt-2 flex items-start gap-2 text-sm font-medium text-[#4D869C] dark:text-[#A7D129]">
+                    <p className="mt-2 flex items-start gap-2 wrap-break-word text-sm font-medium text-[#4D869C] dark:text-[#A7D129]">
                       <Lightbulb size={15} className="mt-0.5 shrink-0" />
                       {insight.recommendation}
                     </p>

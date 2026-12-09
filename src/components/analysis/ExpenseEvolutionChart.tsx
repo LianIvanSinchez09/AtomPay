@@ -12,6 +12,7 @@ import {
 
 import type { ExpenseEvolutionChartProps } from "../../types/analysisComponents";
 import { tr } from "../../i18n/translate";
+import { CARD, CardGlow } from "./analysisTheme";
 
 const money = (value: number, currency: string) =>
   new Intl.NumberFormat("es-AR", {
@@ -39,9 +40,10 @@ export default function ExpenseEvolutionChart({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="rounded-2xl border border-[#CDE8E5] bg-white p-6 shadow-sm
-                 dark:border-[#3E432E] dark:bg-[#000000]"
+      className={`${CARD} p-6`}
     >
+      <CardGlow />
+
       <div className="mb-6">
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">{" "}{tr("Evolución de gastos")}{" "}</h2>
 
@@ -50,10 +52,11 @@ export default function ExpenseEvolutionChart({
       </div>
 
       {hasData ? (
-        <div className="h-80 w-full">
+        // El color de la grilla sale de este text-*: stroke="currentColor".
+        <div className="h-80 w-full text-[#CDE8E5] dark:text-[#3E432E]">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data}>
-              <CartesianGrid strokeDasharray="3 3" />
+              <CartesianGrid strokeDasharray="3 3" stroke="currentColor" />
 
               <XAxis dataKey="month" tick={{ fontSize: 12 }} />
 
@@ -78,7 +81,7 @@ export default function ExpenseEvolutionChart({
               <Line
                 type="monotone"
                 dataKey="amount"
-                stroke="#4D869C"
+                stroke="#a7d129"
                 strokeWidth={3}
                 dot={{ r: 4 }}
                 activeDot={{ r: 6 }}

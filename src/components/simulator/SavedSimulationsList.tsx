@@ -60,7 +60,7 @@ export default function SavedSimulationsList({
   };
 
   return (
-    <section className="rounded-2xl border border-[#CDE8E5] bg-white p-4 shadow-sm dark:border-[#3E432E] dark:bg-black">
+    <section className="border border-[#CDE8E5] bg-white p-4 shadow-sm dark:border-[#3E432E] dark:bg-black">
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">

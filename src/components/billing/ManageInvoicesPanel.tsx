@@ -259,9 +259,9 @@ export default function ManageinvoicesPanel({
             setInvoiceState={setInvoiceState}
           />
           <input
-          type="text"
+            type="text"
             placeholder={tr("Buscar...")}
-            className="bg-[#181d1c] rounded-4xl p-2 w-full"
+            className="bg-[#181d1c] p-2"
             onChange={(e) => search(e.target.value)}
           />
         </div>

@@ -13,11 +13,8 @@ import type {
   AtomScoreProps,
 } from "../../types/analysisComponents";
 import { tr } from "../../i18n/translate";
-import {
-  createAtomScore,
-  getAtomScore,
-  updateAtomScore,
-} from "../../services/atomscoreService";
+import AskAtomcito from "./AskAtomcito/AskAtomcito";
+import { CARD, CardGlow, ICON_CHIP_BASE } from "./analysisTheme";
 
 const LEVEL_STYLES: Record<AnalysisScore["level"], AtomScoreLevelStyle> = {
   Excelente: {
@@ -71,12 +68,6 @@ const IMPACT_STYLES: Record<
 };
 
 export default function AtomScore({ score }: AtomScoreProps) {
-  const user = localStorage.getItem("user");
-  const userId = user.id;
-  const atomscore = getAtomScore(userId);
-  console.log(score);
-  
-  updateAtomScore(score.value, score.recommendation);
   const safeScore = Math.min(100, Math.max(0, score.value));
   const style = LEVEL_STYLES[score.level];
   const StatusIcon = style.icon;
@@ -86,19 +77,14 @@ export default function AtomScore({ score }: AtomScoreProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="rounded-2xl border border-[#CDE8E5] bg-white p-6 shadow-sm
-                 dark:border-[#3E432E] dark:bg-black"
+      className={`@container ${CARD} p-9`}
     >
-      {/* HEADER */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div
-            className={`flex h-11 w-11 items-center justify-center rounded-xl ${style.bg}`}
-          >
-            <ShieldCheck size={23} className={style.color} />
-          </div>
+      <CardGlow />
 
-          <div>
+      {/* HEADER */}
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="min-w-0">
             <h2 className="font-bold text-slate-900 dark:text-white">
               {" "}
               {tr("AtomScore")}{" "}
@@ -110,21 +96,8 @@ export default function AtomScore({ score }: AtomScoreProps) {
             </p>
           </div>
         </div>
-
-        {/* ESTADO */}
-        <div
-          className={`hidden items-center gap-2 rounded-full border px-3 py-1.5
-                      text-sm font-semibold sm:flex
-                      ${style.border} ${style.color}`}
-        >
-          <StatusIcon size={16} />
-          {score.level}
-        </div>
       </div>
-
-      {/* SCORE */}
-      <div className="mt-8 flex flex-col items-center gap-6 sm:flex-row">
-        {/* CÍRCULO */}
+      <div className="mt-8 flex flex-col items-center gap-6 @xl:flex-row">
         <div className="relative flex h-40 w-40 shrink-0 items-center justify-center">
           <svg
             className="absolute inset-0 h-full w-full -rotate-90"
@@ -160,7 +133,7 @@ export default function AtomScore({ score }: AtomScoreProps) {
 
           <div className="text-center">
             <motion.span
-              className="block text-4xl font-bold text-slate-900 dark:text-white"
+              className="block atomscore font-bold text-slate-900 dark:text-white"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.3, duration: 0.4 }}
@@ -176,31 +149,23 @@ export default function AtomScore({ score }: AtomScoreProps) {
         </div>
 
         {/* INFORMACIÓN */}
-        <div className="flex-1 text-center sm:text-left">
-          <div
-            className={`mb-3 flex items-center justify-center gap-2 text-xl
-                        font-bold sm:hidden ${style.color}`}
-          >
-            <StatusIcon size={21} />
-            {score.level}
-          </div>
-
+        <div className="min-w-0 flex-1 text-center @xl:text-left">
           <h3 className={`text-2xl font-bold ${style.color}`}>{score.level}</h3>
 
-          <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-gray-400">
+          <p className="mt-2 wrap-break-word text-sm leading-6 text-slate-500 dark:text-gray-400">
             {score.description}
           </p>
 
           <div
-            className={`mt-4 rounded-xl border p-4 text-sm leading-6
-                        ${style.border} ${style.bg}`}
+            className={`mt-4 rounded-2xl border bg-white/70 p-4 text-left text-sm leading-6 dark:bg-black/40
+                        ${style.border}`}
           >
             <span className={`font-semibold ${style.color}`}>
               {" "}
-              {tr("💡 Recomendación")}{" "}
+              {tr("Recomendación")}{" "}
             </span>
 
-            <p className="mt-1 text-slate-600 dark:text-gray-300">
+            <p className="mt-1 wrap-break-word text-slate-600 dark:text-gray-300">
               {score.recommendation}
             </p>
           </div>
@@ -209,13 +174,13 @@ export default function AtomScore({ score }: AtomScoreProps) {
 
       {/* FACTORES */}
       <div className="mt-8 space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
             {" "}
             {tr("Cómo se calcula")}{" "}
           </h3>
 
-          <span className="text-xs text-slate-400 dark:text-gray-500">
+          <span className="shrink-0 text-xs text-slate-400 dark:text-gray-500">
             {" "}
             {tr("Ponderado sobre 100")}{" "}
           </span>
@@ -227,14 +192,14 @@ export default function AtomScore({ score }: AtomScoreProps) {
           return (
             <div key={factor.key}>
               <div className="flex items-center justify-between gap-3 text-sm">
-                <span className="font-medium text-slate-700 dark:text-gray-200">
+                <span className="min-w-0 font-medium text-slate-700 dark:text-gray-200">
                   {factor.label}
                   <span className="ml-2 text-xs font-normal text-slate-400 dark:text-gray-500">
                     {factor.weight}%
                   </span>
                 </span>
 
-                <span className={`font-semibold ${impact.text}`}>
+                <span className={`shrink-0 font-semibold ${impact.text}`}>
                   {factor.value}/100
                 </span>
               </div>
@@ -248,7 +213,7 @@ export default function AtomScore({ score }: AtomScoreProps) {
                 />
               </div>
 
-              <p className="mt-1 text-xs text-slate-500 dark:text-gray-400">
+              <p className="mt-1 wrap-break-word text-xs text-slate-500 dark:text-gray-400">
                 {factor.detail}
               </p>
             </div>
@@ -258,17 +223,17 @@ export default function AtomScore({ score }: AtomScoreProps) {
 
       {/* ESCALA */}
       <div className="mt-8">
-        <div className="mb-2 flex justify-between text-xs text-slate-400 dark:text-gray-500">
+        <div className="mb-2 flex justify-between gap-1 text-xs text-slate-400 dark:text-gray-500">
           <span>{tr("Crítico")}</span>
           <span>{tr("Riesgo")}</span>
           <span>{tr("Atención")}</span>
           <span>{tr("Saludable")}</span>
           <span>{tr("Excelente")}</span>
         </div>
-
-        <div className="relative h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-[#3E432E]">
-          <div className="absolute inset-0 flex">
-            <div className="w-[30%] bg-red-400" />
+        <div className="relative h-3 rounded-full bg-slate-200 dark:bg-[#3E432E]">
+          <div className="absolute inset-0 flex overflow-hidden rounded-full">
+            <div className="w-[15%] bg-red-700" />
+            <div className="w-[15%] bg-red-400" />
             <div className="w-[20%] bg-orange-400" />
             <div className="w-[15%] bg-yellow-400" />
             <div className="w-[15%] bg-[#7AB2B2]" />
@@ -294,6 +259,8 @@ export default function AtomScore({ score }: AtomScoreProps) {
           <span>100</span>
         </div>
       </div>
+
+      <AskAtomcito messageUser={"¿Qué podría hacer para mejorar mi AtomScore?"} />
     </motion.div>
   );
 }
