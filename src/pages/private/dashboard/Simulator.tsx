@@ -587,7 +587,7 @@ export default function Simulator() {
                   onDelete={(value) => void handleDelete(value)}
                 />
 
-                <section className="rounded-2xl border border-[#CDE8E5] bg-white p-4 text-xs text-slate-500 shadow-sm dark:border-[#3E432E] dark:bg-black dark:text-gray-400">
+                <section className="border border-[#CDE8E5] bg-white p-4 text-xs text-slate-500 shadow-sm dark:border-[#3E432E] dark:bg-black dark:text-gray-400">
                   <h2 className="text-sm font-bold text-slate-900 dark:text-white">{" "}{tr("Cómo se calcula")}{" "}</h2>
 
                   <ul className="mt-2 space-y-1.5">

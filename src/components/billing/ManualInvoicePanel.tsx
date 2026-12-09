@@ -132,10 +132,9 @@ export default function ManualInvoicePanel({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="mt-8 overflow-hidden rounded-2xl border border-[#CDE8E5] bg-white shadow-sm dark:border-[#ffffff] dark:bg-[#3E432E]"
+      className="mt-8 overflow-hidden rounded-2xl  dark:border-[#ffffff]"
     >
-      <div className="border-b border-[#CDE8E5] p-5 dark:border-[#616F39] md:p-6">
-        <h2 className="text-xl font-bold">{tr("Cargar factura manualmente")}</h2>
+      <div className="p-5 md:p-6">
         <p className="mt-1 text-sm opacity-70">{" "}{tr("Subí el PDF o una foto del comprobante, elegí a qué servicio pertenece y lo leemos con OCR. El archivo se procesa al instante y")}{" "}<strong>{tr("no se guarda")}</strong>{tr(": solo quedan los datos extraídos.")}{" "}</p>
       </div>
 

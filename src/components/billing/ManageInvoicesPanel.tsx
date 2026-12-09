@@ -30,12 +30,14 @@ import InvoiceContainer from "./InvoiceContainer";
 import { source } from "motion/react-client";
 import type { ManageinvoicesPanelProps } from "../../types/types";
 import { tr } from "../../i18n/translate";
+import BulkActionsBar from "./BulkActionsBar";
 
 export default function ManageinvoicesPanel({
   invoices,
   categories,
   onChanged,
 }: ManageinvoicesPanelProps) {
+  const [bulkBusy, setBulkBusy] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [ConfirmMarkAsPaid, setConfirmMarkAsPaid] = useState<string | null>(
     null,
@@ -151,28 +153,25 @@ export default function ManageinvoicesPanel({
   };
 
   const handleBulkChangeStatus = async (ids: string[], status: string) => {
+    setBulkBusy(true);
     setActionError(null);
     try {
       const updated = await updateBulkInvoice(ids, status);
-      const count = updated.length;
       setFeedback(
         tr("Se cambió el estado de {count} comprobantes a {status}.", {
-          count: count,
+          count: updated.length,
           status,
         }),
       );
-
       setInvoiceState((prev) =>
-        prev.map((invoice) =>
-          ids.includes(invoice.id) ? { ...invoice, status } : invoice,
-        ),
+        prev.map((inv) => (ids.includes(inv.id) ? { ...inv, status } : inv)),
       );
-
+      setinvoicesBulkSelected([]);
       await onChanged();
     } catch (requestError) {
       setActionError(errorMessage(requestError));
     } finally {
-      setBusyId(null);
+      setBulkBusy(false);
     }
   };
 
@@ -208,43 +207,25 @@ export default function ManageinvoicesPanel({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="mt-8 overflow-hidden rounded-2xl p-2  border-[#CDE8E5] bg-white shadow-sm dark:border-[#FFFF] dark:bg-[#000000]"
+      className="mt-8 overflow-hidden rounded-2xl p-2 flex justify-center flex-col  border-[#CDE8E5] bg-white shadow-sm dark:border-[#FFFF] dark:bg-[#000000]"
     >
-      {invoicesBulkSelected.length > 0 && (
-        <div className="flex justify-center flex-col">
-          <button className="" onClick={refreshBulkSelection}>
-            Desseleccionar
-          </button>
-          <select
-            name=""
-            id=""
-            aria-label={tr("Cambiar estado del comprobante")}
-            title={tr("Cambiar estado")}
-            onChange={handleBulkStatusButton}
-            className="max-w-36 cursor-pointer rounded-xl border border-[#CDE8E5] bg-white px-3 py-2 text-xs font-semibold outline-none transition-colors focus:border-[#4D869C] disabled:cursor-wait disabled:opacity-50 dark:border-[#616F39] dark:bg-black/20 dark:text-white"
-          >
-            <option value="Pagado">{tr("Pagado")}</option>
-            <option value="Pendiente">{tr("Pendiente")}</option>
-            <option value="Vencido">{tr("Vencido")}</option>
-          </select>
-        </div>
-      )}
+      <BulkActionsBar
+        count={invoicesBulkSelected.length}
+        totalVisible={invoiceState.length}
+        busy={bulkBusy}
+        onApply={(status) =>
+          handleBulkChangeStatus(invoicesBulkSelected, status)
+        }
+        onClear={refreshBulkSelection}
+        onSelectAll={() =>
+          setinvoicesBulkSelected(invoiceState.map((i) => i.id))
+        }
+      />
       <div className="flex flex-col gap-5 justify-between border-b border-[#CDE8E5] p-5 dark:border-[#FFFF] md:flex-row md:items-center md:p-6">
         <div>
-          <p className="mt-1 text-sm opacity-70">
-            {" "}
-            {tr(
-              "Cada comprobante está asociado a una categoría. Si quedó en la equivocada, cambiala; si no querés verlo más, eliminalo.",
-            )}{" "}
-          </p>
-          <p className="mt-2 text-xs opacity-60">
-            {" "}
-            {tr(
-              "Al cambiar la categoría se recuerda el remitente: los comprobantes nuevos de esa dirección van a ir directo a la categoría que elijas.",
-            )}{" "}
-          </p>
+          <p className="mt-1 text-sm opacity-70"></p>
         </div>
-        <div className="flex">
+        <div className="flex p-2 justify-between w-full">
           <FilterBy
             label={tr("Filtrar por")}
             icon={Settings2}
@@ -266,11 +247,6 @@ export default function ManageinvoicesPanel({
           />
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2 self-start md:self-auto">
-          <span className="rounded-full bg-[#EEF7FF] px-3 py-1 text-xs font-semibold dark:bg-black/20">
-            {invoiceState.length}{" "}
-            {invoiceState.length === 1 ? tr("comprobante") : tr("comprobantes")}
-          </span>
-
           {invoiceState.filter((invoice) => invoice.amount <= 0).length > 0 && (
             <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300">
               {invoiceState.filter((invoice) => invoice.amount <= 0).length}{" "}

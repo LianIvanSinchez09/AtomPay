@@ -85,7 +85,7 @@ export default function ServiceSimulationCard({
               {service.name}
             </h3>
 
-            <span className="rounded-full border border-[#CDE8E5] bg-[#F7FCFF] px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:border-[#616F39] dark:bg-[#3E432E] dark:text-gray-300">
+            <span className="border border-[#CDE8E5] bg-[#F7FCFF] px-2 py-0.5 text-[11px] font-medium text-slate-500 dark:border-[#616F39] dark:bg-[#3E432E] dark:text-gray-300">
               {tr(service.category)}
             </span>
 
