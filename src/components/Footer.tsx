@@ -1,12 +1,7 @@
 import { Atom } from "lucide-react";
 import { NavLink } from "react-router-dom";
-import { FooterSection } from "../types/types"
-import { useScroll, useMotionValueEvent } from "motion/react";
+import { FooterSection } from "../types/types";
 import { tr } from "../i18n/translate";
-
-
-
-
 
 const sections: FooterSection[] = [
   {
@@ -34,27 +29,24 @@ const sections: FooterSection[] = [
 const linkClasses = ({ isActive }: { isActive: boolean }) =>
   [
     "inline-block rounded-sm py-1 text-[17px] transition-colors",
-    "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950",
+    "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white dark:focus-visible:outline-zinc-950",
     isActive
-      ? "font-semibold text-zinc-950 underline decoration-2 underline-offset-8"
-      : "text-zinc-800/80 hover:text-zinc-950 hover:underline hover:decoration-2 hover:underline-offset-8",
+      ? "font-semibold text-white underline decoration-2 underline-offset-8 dark:text-zinc-950"
+      : "text-white/80 hover:text-white hover:underline hover:decoration-2 hover:underline-offset-8 dark:text-zinc-800/80 dark:hover:text-zinc-950",
   ].join(" ");
 
 export default function Footer() {
-  const { scrollY } = useScroll();
-
-useMotionValueEvent(scrollY, "change", (latest) => {
-  console.log(latest); // pixels
-});
   return (
-    <footer className="w-full bg-[#a7d129] px-6 pt-20 pb-12 text-zinc-950 sm:px-11">
+    <footer className="w-full bg-[#a4d1e2] bg-linear-to-br from-[#9dc2d1] to-[#2c5565] px-6 pt-20 pb-12 text-white sm:px-11 dark:bg-[#a7d129] dark:bg-none dark:text-zinc-950">
       <div className="max-w-70.5">
         <div className="flex items-center gap-1.5">
-          <Atom color="#FFFF" />
+          <Atom className="text-white dark:text-zinc-950" />
           <p className="text-base font-semibold tracking-tight">AtomPay</p>
         </div>
-        <p className="mt-5 text-[17px] leading-6 text-zinc-800/80">{" "}{tr("Controlá tus servicios, tus facturas y tus gastos en un solo lugar.")}{" "}</p>
-        <hr className="mt-10 border-t border-zinc-900/30" />
+        <p className="mt-5 text-[17px] leading-6 text-white/80 dark:text-zinc-800/80">
+          {tr("Controlá tus servicios, tus facturas y tus gastos en un solo lugar.")}
+        </p>
+        <hr className="mt-10 border-t border-white/30 dark:border-zinc-900/30" />
       </div>
 
       <nav
@@ -80,9 +72,11 @@ useMotionValueEvent(scrollY, "change", (latest) => {
         ))}
       </nav>
 
-      <hr className="mt-12 border-t border-zinc-900/30" />
+      <hr className="mt-12 border-t border-white/30 dark:border-zinc-900/30" />
       <div className="mt-11.5 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-[11px] uppercase tracking-wide text-zinc-800/80">{" "}{tr("© 2026 AtomInc, derechos reservados.")}{" "}</p>
+        <p className="font-mono text-[11px] uppercase tracking-wide text-white/80 dark:text-zinc-800/80">
+          {tr("© 2026 AtomInc, derechos reservados.")}
+        </p>
 
         <ul className="flex items-center gap-6"></ul>
       </div>

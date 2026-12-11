@@ -6,10 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import axios from "axios";
-import {
-  AlertCircle,
-  CheckCircle2,
-} from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext.tsx";
 import { api } from "../../../services/api";
 import ExpenseEvolutionChart from "../../../components/analysis/ExpenseEvolutionChart.tsx";
@@ -69,7 +66,9 @@ const getRegisterErrorMessage = (error: unknown) => {
       return tr("No se pudo conectar con el servidor.");
     }
 
-    return error.response.data?.message ?? tr("Error desconocido del servidor.");
+    return (
+      error.response.data?.message ?? tr("Error desconocido del servidor.")
+    );
   }
 
   return tr("No se pudo completar el registro.");
@@ -222,9 +221,15 @@ const Register = () => {
             transition={{ duration: 0.4 }}
             className="mx-auto my-auto w-full max-w-sm py-10"
           >
-            <h1 className="text-3xl font-semibold text-neutral-900 dark:text-white">{" "}{tr("Crear una cuenta")}{" "}</h1>
+            <h1 className="text-3xl font-semibold text-neutral-900 dark:text-white">
+              {" "}
+              {tr("Crear una cuenta")}{" "}
+            </h1>
 
-            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{" "}{tr("Empezá a gestionar tus gastos con AtomPay.")}{" "}</p>
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+              {" "}
+              {tr("Empezá a gestionar tus gastos con AtomPay.")}{" "}
+            </p>
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-8">
               <FormBody
@@ -238,7 +243,9 @@ const Register = () => {
             </form>
 
             <div className="my-6 flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
-              <span className="h-px flex-1 bg-neutral-200 dark:bg-white/15" />{" "}{tr("o")}{" "}<span className="h-px flex-1 bg-neutral-200 dark:bg-white/15" />
+              <span className="h-px flex-1 bg-neutral-200 dark:bg-white/15" />{" "}
+              {tr("o")}{" "}
+              <span className="h-px flex-1 bg-neutral-200 dark:bg-white/15" />
             </div>
 
             <div className="flex w-full justify-center">
@@ -260,30 +267,34 @@ const Register = () => {
               />
             </div>
 
-            <p className="mt-8 text-center text-sm text-neutral-600 dark:text-neutral-400">{" "}{tr("¿Ya tenés una cuenta?")}{" "}
+            <p className="mt-8 text-center text-sm text-neutral-600 dark:text-neutral-400">
+              {" "}
+              {tr("¿Ya tenés una cuenta?")}{" "}
               <Link
                 to="/login"
                 className="font-semibold text-[#4D869C] hover:underline dark:text-[#A7D129]"
-              >{" "}{tr("Iniciá sesión")}{" "}</Link>
+              >
+                {" "}
+                {tr("Iniciá sesión")}{" "}
+              </Link>
             </p>
           </motion.div>
         </section>
-        <aside
-          className="hidden flex-col p-16 text-white lg:flex lg:w-1/2"
-          style={{
-            backgroundImage:
-              "radial-gradient(90% 70% at 100% 0%, #A7D129 0%, rgba(167,209,41,0.35) 35%, #000000 75%)",
-            backgroundColor: "#000000",
-          }}
-        >
+        <aside className="hidden flex-col border-l border-neutral-200 bg-white bg-[radial-gradient(90%_70%_at_100%_0%,#4D869C_0%,rgba(77,134,156,0.3)_35%,#ffffff_75%)] p-16 text-neutral-900 lg:flex lg:w-1/2 dark:border-l-0 dark:bg-black dark:bg-[radial-gradient(90%_70%_at_100%_0%,#A7D129_0%,rgba(167,209,41,0.35)_35%,#000000_75%)] dark:text-white">
           <div className="my-auto w-full max-w-xl">
-            <div className="relative pb-12 ">
+            <div className="relative pb-12">
               <ExpenseEvolutionChart data={previewData} />
             </div>
 
             <div className="mt-8 text-center">
-              <h2 className="text-3xl font-semibold leading-tight">{" "}{tr("Todas tus facturas. En un solo lugar.")}{" "}</h2>
-              <p className="mt-4 text-sm text-white/80">{" "}{tr("Conectá tu Gmail y AtomPay se encarga de encontrar, ordenar y analizar tus gastos recurrentes.")}{" "}</p>
+              <h2 className="text-3xl font-semibold leading-tight">
+                {tr("Todas tus facturas. En un solo lugar.")}
+              </h2>
+              <p className="mt-4 text-sm text-neutral-700 dark:text-white/80">
+                {tr(
+                  "Conectá tu Gmail y AtomPay se encarga de encontrar, ordenar y analizar tus gastos recurrentes.",
+                )}
+              </p>
             </div>
           </div>
         </aside>

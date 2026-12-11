@@ -225,7 +225,7 @@ export default function ManageinvoicesPanel({
         <div>
           <p className="mt-1 text-sm opacity-70"></p>
         </div>
-        <div className="flex p-2 justify-between w-full">
+        <div className="flex p-2 justify-between">
           <FilterBy
             label={tr("Filtrar por")}
             icon={Settings2}
@@ -239,12 +239,14 @@ export default function ManageinvoicesPanel({
             items={invoiceState}
             setInvoiceState={setInvoiceState}
           />
-          <input
-            type="text"
-            placeholder={tr("Buscar...")}
-            className="bg-[#181d1c] p-2"
-            onChange={(e) => search(e.target.value)}
-          />
+          <div className="border rounded-full w-full p-2">
+            <input
+              type="text"
+              placeholder={tr("Buscar...")}
+              className="flex justify-center items-center"
+              onChange={(e) => search(e.target.value)}
+            />
+          </div>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2 self-start md:self-auto">
           {invoiceState.filter((invoice) => invoice.amount <= 0).length > 0 && (
