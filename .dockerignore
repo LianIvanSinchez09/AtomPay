@@ -3,5 +3,6 @@ dist
 .git
 .env
 .env.*
+!.env
 *.log
 README.md
