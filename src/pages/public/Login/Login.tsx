@@ -28,7 +28,6 @@ const loginSchema = z.object({
 
 type LoginFormData = z.infer<typeof loginSchema>;
 
-
 const inputBase =
   "w-full rounded-lg border bg-white py-2.5 pl-10 text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:ring-2 dark:bg-black dark:text-white dark:placeholder:text-neutral-500";
 
@@ -110,7 +109,9 @@ const Login = () => {
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 404) {
         setErrorMessage(
-          tr("No existe una cuenta AtomPay asociada a esta cuenta de Google. Registrate primero."),
+          tr(
+            "No existe una cuenta AtomPay asociada a esta cuenta de Google. Registrate primero.",
+          ),
         );
 
         return;
@@ -191,9 +192,17 @@ const Login = () => {
             transition={{ duration: 0.4 }}
             className="mx-auto my-auto w-full max-w-sm py-10"
           >
-            <h1 className="text-3xl font-semibold text-neutral-900 dark:text-white">{" "}{tr("Bienvenido de nuevo")}{" "}</h1>
+            <h1 className="text-3xl font-semibold text-neutral-900 dark:text-white">
+              {" "}
+              {tr("Bienvenido de nuevo")}{" "}
+            </h1>
 
-            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">{" "}{tr("Ingresá a tu cuenta para ver tus servicios, facturas y gastos.")}{" "}</p>
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
+              {" "}
+              {tr(
+                "Ingresá a tu cuenta para ver tus servicios, facturas y gastos.",
+              )}{" "}
+            </p>
 
             <form
               onSubmit={handleSubmit(onSubmit)}
@@ -204,7 +213,10 @@ const Login = () => {
                 <label
                   htmlFor="email"
                   className="mb-1.5 block text-sm font-medium text-neutral-900 dark:text-white"
-                >{" "}{tr("Correo electrónico")}{" "}</label>
+                >
+                  {" "}
+                  {tr("Correo electrónico")}{" "}
+                </label>
 
                 <div className="relative">
                   <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
@@ -238,7 +250,10 @@ const Login = () => {
                 <label
                   htmlFor="password"
                   className="mb-1.5 block text-sm font-medium text-neutral-900 dark:text-white"
-                >{" "}{tr("Contraseña")}{" "}</label>
+                >
+                  {" "}
+                  {tr("Contraseña")}{" "}
+                </label>
 
                 <div className="relative">
                   <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" />
@@ -262,7 +277,9 @@ const Login = () => {
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={
-                      showPassword ? tr("Ocultar contraseña") : tr("Mostrar contraseña")
+                      showPassword
+                        ? tr("Ocultar contraseña")
+                        : tr("Mostrar contraseña")
                     }
                     className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-neutral-400 transition-colors hover:text-neutral-700 focus-visible:outline focus-visible:outline-[#4D869C] dark:hover:text-white dark:focus-visible:outline-[#A7D129]"
                   >
@@ -295,7 +312,9 @@ const Login = () => {
             </form>
 
             <div className="my-6 flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
-              <span className="h-px flex-1 bg-neutral-200 dark:bg-white/15" />{" "}{tr("o")}{" "}<span className="h-px flex-1 bg-neutral-200 dark:bg-white/15" />
+              <span className="h-px flex-1 bg-neutral-200 dark:bg-white/15" />{" "}
+              {tr("o")}{" "}
+              <span className="h-px flex-1 bg-neutral-200 dark:bg-white/15" />
             </div>
 
             <div className="flex w-full justify-center">
@@ -317,29 +336,31 @@ const Login = () => {
               />
             </div>
 
-            <p className="mt-8 text-center text-sm text-neutral-600 dark:text-neutral-400">{" "}{tr("¿No tenés una cuenta?")}{" "}
+            <p className="mt-8 text-center text-sm text-neutral-600 dark:text-neutral-400">
+              {" "}
+              {tr("¿No tenés una cuenta?")}{" "}
               <Link
                 to="/register"
                 className="font-semibold text-[#4D869C] hover:underline dark:text-[#A7D129]"
-              >{" "}{tr("Registrate")}{" "}</Link>
+              >
+                {" "}
+                {tr("Registrate")}{" "}
+              </Link>
             </p>
           </motion.div>
         </section>
 
-        <aside
-          className="hidden flex-col p-16 text-white lg:flex lg:w-1/2"
-          style={{
-            backgroundImage:
-              "radial-gradient(90% 70% at 100% 0%, #A7D129 0%, rgba(167,209,41,0.35) 35%, #000000 75%)",
-            backgroundColor: "#000000",
-          }}
-        >
-          <motion.div
-            className="my-auto max-w-lg"
-          >
-            <h2 className="text-5xl font-semibold leading-tight">{" "}{tr("Dejá de buscar facturas en tu correo.")}{" "}</h2>
+        <aside className="hidden flex-col border-l border-neutral-200 bg-white bg-[radial-gradient(90%_70%_at_100%_0%,#4D869C_0%,rgba(77,134,156,0.3)_35%,#ffffff_75%)] p-16 text-neutral-900 lg:flex lg:w-1/2 dark:border-l-0 dark:bg-black dark:bg-[radial-gradient(90%_70%_at_100%_0%,#A7D129_0%,rgba(167,209,41,0.35)_35%,#000000_75%)] dark:text-white">
+          <motion.div className="my-auto max-w-lg">
+            <h2 className="text-5xl font-semibold leading-tight">
+              {tr("Dejá de buscar facturas en tu correo.")}
+            </h2>
 
-            <p className="mt-6 text-lg text-white/80">{" "}{tr("AtomPay encuentra tus facturas, controla tus suscripciones y te muestra dónde podés ahorrar, sin que tengas que revisar tu correo.")}{" "}</p>
+            <p className="mt-6 text-lg text-neutral-700 dark:text-white/80">
+              {tr(
+                "AtomPay encuentra tus facturas, controla tus suscripciones y te muestra dónde podés ahorrar, sin que tengas que revisar tu correo.",
+              )}
+            </p>
           </motion.div>
         </aside>
       </div>

@@ -376,7 +376,7 @@ export const phrases: Record<string, string> = {
 
   /* ------------------------- Público / bienvenida ------------------------ */
   "© 2026 AtomInc, derechos reservados.": "© 2026 AtomInc, all rights reserved.",
-  "💡 Recomendación": "💡 Recommendation",
+  "Recomendación": "Recommendation",
   "Analizá tus gastos y obtené información sobre tu comportamiento financiero.":
     "Analyze your expenses and get insights into your financial behavior.",
   "Analizamos tus servicios flexibles (streaming, suscripciones, compras) y armamos la combinación más eficiente para llegar a la meta.":

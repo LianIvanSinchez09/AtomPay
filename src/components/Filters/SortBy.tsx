@@ -142,7 +142,7 @@ export default function SortBy({
   };
 
   return (
-    <div className="relative">
+    <div className="rounded-xl  relative">
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}

@@ -21,7 +21,7 @@ const Dialogue = ({ input, user }: DialogueProps) => {
       }`}
     >
       {!isUser && (
-        <div className="w-15 h-15 shrink-0 rounded-full bg-[#2c3533] flex items-center justify-center overflow-hidden">
+        <div className="flex h-15 w-15 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#dbe9ef] dark:bg-[#2c3533]">
           <div
             style={{
               width: NATIVE,
@@ -40,25 +40,30 @@ const Dialogue = ({ input, user }: DialogueProps) => {
         </div>
       )}
       <div
-        className={`text-white p-4 rounded-2xl max-w-[75%] whitespace-pre-wrap wrap-break-word ${
-          isUser ? "bg-[#181d1c] rounded-br-sm" : "bg-[#2c3533] rounded-bl-sm"
+        className={`max-w-[75%] whitespace-pre-wrap wrap-break-word rounded  p-4 shadow-sm ${
+          isUser
+            ? "rounded-br-sm bg-[#4D869C] bg-linear-to-br from-[#4D869C] to-[#2c5565] text-white dark:bg-[#181d1c] dark:bg-none"
+            : "rounded-bl-sm  border-[#4D869C]/40 bg-[#cfe3ec] bg-linear-to-br from-[#d9eaf1] to-[#a9cddc] text-neutral-900 dark:border-transparent dark:bg-[#2c3533] dark:bg-none dark:text-white dark:shadow-none"
         }`}
       >
         {input}
       </div>
       {isUser && (
-        <div className="w-15 h-15 shrink-0 flex items-center justify-center">
+        <div className="flex h-15 w-15 shrink-0 items-center justify-center">
           {avatarUrl ? (
             <img
               src={avatarUrl}
               alt="Foto de perfil"
-              className="w-10 h-10 rounded-full object-cover"
+              className="h-10 w-10 rounded-full object-cover"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
             />
           ) : (
-            <UserCircle size={40} className="text-gray-400" />
+            <UserCircle
+              size={40}
+              className="text-neutral-400 dark:text-gray-400"
+            />
           )}
         </div>
       )}

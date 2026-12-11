@@ -125,13 +125,8 @@ export default function AddServicePanel({
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="mt-8 overflow-hidden rounded-2xl border border-[#CDE8E5] bg-white shadow-sm dark:border-[#616F39] dark:bg-[#3E432E]"
+      className="mt-8 overflow-hidden rounded-2xl border-[#CDE8E5] shadow-sm dark:border-[#616F39]"
     >
-      <div className="border-b border-[#CDE8E5] p-5 dark:border-[#616F39] md:p-6">
-        <h2 className="text-xl font-bold">{tr("Agregar servicio")}</h2>
-        <p className="mt-1 text-sm opacity-70">{" "}{tr("Si un proveedor no aparece en la app, agregalo con su mail o con palabras que vengan en el asunto. El escaneo lo va a buscar igual que a los proveedores conocidos.")}{" "}</p>
-      </div>
-
       {error && (
         <div className="flex items-start gap-2 border-b border-red-200 bg-red-50 px-5 py-3 text-sm text-red-700 dark:border-red-900/40 dark:bg-red-900/20 dark:text-red-300">
           <AlertCircle size={16} className="mt-0.5 shrink-0" />

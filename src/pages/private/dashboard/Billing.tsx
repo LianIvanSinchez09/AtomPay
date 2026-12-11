@@ -93,10 +93,6 @@ export default function Billing() {
     }
   }, []);
 
-
-  console.log(invoices);
-  
-
   const loadCategories = useCallback(async () => {
     try {
       setCategoryRows(await getCategories());
@@ -196,17 +192,13 @@ export default function Billing() {
         )}
 
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-[#CDE8E5] bg-white p-5 shadow-sm dark:border-[#616F39] dark:bg-[#3E432E]">
+          <div className="border border-[#CDE8E5] p-5 shadow-sm dark:border-[#616F39]">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-[#EEF7FF] p-3 dark:bg-[#616F39]">
-                <FileText size={22} />
-              </div>
-
               <div>
-                <p className="text-sm opacity-70">
+                <p className="invoices-title opacity-70">
                   {tr("Facturas registradas")}
                 </p>
-                <p className=" font-bold">
+                <p className="invoices font-bold">
                   {loading ? (
                     <Loader2 size={22} className="animate-spin" />
                   ) : (
@@ -217,18 +209,14 @@ export default function Billing() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#CDE8E5] bg-white p-5 shadow-sm dark:border-[#616F39] dark:bg-[#3E432E]">
+          <div className="border border-[#CDE8E5] p-5 shadow-sm dark:border-[#616F39] ">
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-[#EEF7FF] p-3 dark:bg-[#616F39]">
-                <CalendarDays size={22} />
-              </div>
-
               <div>
-                <p className="text-sm opacity-70">
+                <p className="invoices-title opacity-70">
                   {" "}
                   {tr("Importe pendiente o vencido")}{" "}
                 </p>
-                <p className="text-2xl font-bold">{pendingDisplay}</p>
+                <p className="invoices font-bold">{pendingDisplay}</p>
               </div>
 
               <button
@@ -263,8 +251,7 @@ export default function Billing() {
         <AdminPageLayout
           title={tr("Administrar comprobantes")}
           description={tr(
-            "Mové cada comprobante de categoría, abrí el mail original o eliminalo del listado.",
-          )}
+"Cada comprobante está asociado a una categoría. Si quedó en la equivocada, cambiala; si no querés verlo más, eliminalo. Al cambiar la categoría se recuerda el remitente: los comprobantes nuevos de esa dirección van a ir directo a la categoría que elijas")}
           badge={`${withoutAmount} sin importe`}
           loading={loading}
           error={error}
@@ -414,8 +401,7 @@ export default function Billing() {
             </motion.section>
           )}
         </AnimatePresence>
-
-        <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#CDE8E5] bg-white p-5 dark:border-[#616F39] dark:bg-[#3E432E]">
+        <div className="mt-8 flex items-start gap-3 rounded-2xl   p-5 dark:border-[#616F39]">
           <AlertCircle size={21} className="mt-0.5 shrink-0" />
           <div>
             <p className="font-semibold">

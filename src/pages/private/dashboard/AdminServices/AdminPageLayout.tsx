@@ -26,21 +26,16 @@ export default function AdminPageLayout({
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="mx-auto max-w-7xl"
+        className="mx-auto max-w-7xl flex flex-col"
       >
         <header className="mb-8">
           <p className="mb-2 text-sm font-semibold uppercase tracking-wider opacity-60">{" "}{tr("Administrar Servicios")}{" "}</p>
 
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-3xl font-bold md:text-4xl">{title}</h1>
-            {badge && (
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold dark:bg-[#3E432E]">
-                {badge}
-              </span>
-            )}
           </div>
 
-          <p className="mt-3 max-w-2xl text-sm opacity-70 md:text-base">
+          <p className="mt-3 w-full atomscore opacity-70 md:text-base">
             {description}
           </p>
         </header>
